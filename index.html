@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JL2sV15c1U4N3Y+5gLVMPVurxVZZk0rfp0LEQPmMiUQ=' 'sha256-mkr7VIWsMDA8d3t5FY2S6VzLVZUj1jyJy1Y1mTGFXGs='; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JL2sV15c1U4N3Y+5gLVMPVurxVZZk0rfp0LEQPmMiUQ=' 'sha256-tcDDjAQSuaaypadOjRaBkPrL1e26kLtDy/o+dryEe9k='; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon180.png"><meta name="theme-color" content="#1d2529"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Knapsack duels</title>
 <meta property="og:title" content="Knapsack Duels"><meta property="og:description" content="Pack a bag, fight a friend. Open the link and sit down at the table."><meta property="og:type" content="website"><meta property="og:url" content="https://manuelmartinov-spec.github.io/knapsack-duels/"><meta property="og:image" content="https://manuelmartinov-spec.github.io/knapsack-duels/card.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -2483,7 +2483,7 @@ const homeScene=()=>PICS.has('scenehome')?place('scenehome','xMidYMax'):PICS.has
 const INN={y0:330,h:470,at:{agna:[330,585,130],brona:[540,585,125],nix:[745,588,175],ysra:[905,585,120],tobin:[1075,580,175],wick:[260,662,160],edric:[590,662,150],halda:[950,662,140],mirel:[120,795,235],cas:[420,792,205],grum:[760,792,195],odila:[1090,795,225]}}; /* [middle x, feet y, height] in the 1200x800 inn painting: back row by the bar, middle, front */
 function innPos(h){const[x,f,H]=INN.at[h],b=TVBOX[h],W=H*b[2]/b[3];return`left:${((x-W/2)/12).toFixed(2)}%;top:${((f-H-INN.y0)/INN.h*100).toFixed(2)}%;width:${(W/12).toFixed(2)}%;height:${(H/INN.h*100).toFixed(2)}%;z-index:${Math.round(f/10)}`}
 function innCenter(){const r=$('.ppl.inn2'),o=r&&$('.ppl.inn2 .on, .ppl.inn2 .pk');if(r&&o&&r.scrollWidth>r.clientWidth+4){const b=o.getBoundingClientRect(),c=r.getBoundingClientRect();r.scrollLeft+=b.left+b.width/2-(c.left+c.width/2)}pplArrows()}
-const INN2=false; /* #229: the one-picture inn, on in 0.24 after its full check run */
+const INN2=true; /* #229: the one-picture inn, on in 0.24 after its full check run */
 function pplBox(list){if(!innOn()||!INN2)return`<div class="ppl line${innOn()?' inn':''}" style="--n:${HL.length}">${list.join('')}</div>`;
  return`<div class="ppl line inn2" style="--n:${HL.length}"><div class="stg"><svg class="stgp" viewBox="0 ${INN.y0} 1200 ${INN.h}" preserveAspectRatio="none" aria-hidden="true">${picTag('scenehome',1200,800)}</svg>${HL.map((h,i)=>list[i].replace('<button ',`<button style="${innPos(h)}" `)).join('')}</div></div>`}
 function peekCard(h){const H=HEROES[h],c=HCOST[M.heroes.length],x=Object.values(PERKS[h]).filter(p=>p.tier===4);
@@ -3916,7 +3916,7 @@ Object.assign(ACT,{
 });
 
 // ===== THE SAME GAME FOR EVERYBODY: the page looks whether there is a newer version, and two versions do not sit at one table =====
-const BUILD='0.23-73a998';let newest='';
+const BUILD='0.24-7af0da';let newest='';
 async function askNewest(){if(!web||location.protocol==='file:')return;try{const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^[\d.]+-[0-9a-f]{6}$/.test(t)&&t!==BUILD){newest=t;freshBar()}}catch(_){}}
 // on the first screen it simply loads, in a game it asks
 function freshBar(){if(!newest)return;const s=document.body.dataset.s;if((s==='start'||!s)&&!dlg.open&&!invite){let was='';try{was=sessionStorage.getItem('kd-fresh');sessionStorage.setItem('kd-fresh',newest)}catch(_){}if(was!==newest)return loadNewest()}
@@ -3924,7 +3924,7 @@ function freshBar(){if(!newest)return;const s=document.body.dataset.s;if((s==='s
 const loadNewest=()=>{const u=new URL(location.href);u.searchParams.set('v',newest.split('-')[1]||'1');location.replace(u.href)};
 ACT.newver=()=>{if(S)try{S.live?liveSave():save()}catch(_){}loadNewest()};
 // the number of the version, in the corner of every screen
-const VERSION='0.23';{const e=document.createElement('div');e.id='ver';e.textContent=VERSION;document.body.append(e)}
+const VERSION='0.24';{const e=document.createElement('div');e.id='ver';e.textContent=VERSION;document.body.append(e)}
 setTimeout(askNewest,1500);setInterval(()=>document.hidden||askNewest(),120000);document.addEventListener('visibilitychange',()=>document.hidden||askNewest());
 
 // the installable app (#78): on the web page only, a little worker keeps pictures and sounds, so the game opens fast and without the net
