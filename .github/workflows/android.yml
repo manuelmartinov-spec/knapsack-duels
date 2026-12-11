@@ -56,6 +56,29 @@ jobs:
           HTML
           npx cap add android
           grep -q knapsack-duels android/app/src/main/assets/capacitor.config.json   # the app must open the web game
+          # #254 (Maki): the whole screen is the game. The phone's own bars hide, and come back for a moment with a swipe from the edge.
+          # The window still fits itself around the keyboard, so letters and reports can be typed.
+          cat > android/app/src/main/java/design/martinov/knapsackduels/MainActivity.java <<'JAVA'
+          package design.martinov.knapsackduels;
+
+          import android.os.Bundle;
+          import androidx.core.view.WindowCompat;
+          import androidx.core.view.WindowInsetsCompat;
+          import androidx.core.view.WindowInsetsControllerCompat;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+            @Override public void onCreate(Bundle b) { super.onCreate(b); hideBars(); }
+            @Override public void onResume() { super.onResume(); hideBars(); }
+            @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) hideBars(); }
+            private void hideBars() {
+              WindowInsetsControllerCompat c = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+              c.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+              c.hide(WindowInsetsCompat.Type.systemBars());
+            }
+          }
+          JAVA
+          grep -q "Type.systemBars" android/app/src/main/java/design/martinov/knapsackduels/MainActivity.java
           VER=$(cut -d- -f1 www/version.txt)
           sed -i "s/versionName \"1.0\"/versionName \"$VER\"/; s/versionCode 1$/versionCode $GITHUB_RUN_NUMBER/" android/app/build.gradle
           python -m pip install --quiet pillow && python "$GITHUB_WORKSPACE/.github/app/appart.py"
