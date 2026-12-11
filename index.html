@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JL2sV15c1U4N3Y+5gLVMPVurxVZZk0rfp0LEQPmMiUQ=' 'sha256-CTTRQKu7QCB9l/jZElwPr7FZtyWm9eBsFYWtrF/iyqk='; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JL2sV15c1U4N3Y+5gLVMPVurxVZZk0rfp0LEQPmMiUQ=' 'sha256-Re7YeLjulH8e8bgh80VrznLi7ILihlJQXlvLuoAyRck='; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon180.png"><meta name="theme-color" content="#1d2529"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Knapsack duels</title>
 <meta property="og:title" content="Knapsack Duels"><meta property="og:description" content="Pack a bag, fight a friend. Open the link and sit down at the table."><meta property="og:type" content="website"><meta property="og:url" content="https://manuelmartinov-spec.github.io/knapsack-duels/"><meta property="og:image" content="https://manuelmartinov-spec.github.io/knapsack-duels/card.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -592,6 +592,40 @@ html{scrollbar-gutter:stable}
 .mt .sg.sgp,.stts .sg.sgp,.kh .sg.sgp,.crh .sg.sgp,.four4 .sg.sgp{width:19px!important;height:19px!important}.sta .sg.sgp{width:21px!important;height:21px!important}
 /* #233: on a phone the four town shops sit two by two, so the whole town fits without scrolling */
 @media(max-width:859px){.tsh{grid-template-columns:1fr 1fr!important;gap:7px}.tshop{padding:7px 5px}.tshop i svg,.tshop i .ic{width:44px!important;height:44px!important}.tshop b{font-size:15px}.tshop small{font-size:12px}.town .tbg{height:150px}.town .tbg h2{font-size:23px}}
+/* #201: how it works, a strip whose steps light up one after another, and the small ? that opens it */
+.how{display:flex;align-items:flex-start;justify-content:center;gap:2px;margin:6px 0 8px;padding:8px 6px;background:rgba(255,248,230,.75);border:1.5px dashed rgba(60,40,20,.35);border-radius:12px;flex-wrap:nowrap}
+.hst{display:grid;justify-items:center;gap:3px;width:78px;text-align:center;opacity:.38;transform:scale(.9);animation:hstep calc(var(--n)*1.1s + 1s) ease-in-out infinite;animation-delay:calc(var(--i)*1.1s)}
+.hst i{width:44px;height:44px;display:grid;place-items:center}.hst i svg,.hst i .ic{width:44px!important;height:44px!important}.hst small{font:600 11.5px/1.15 var(--read);color:var(--ink)}
+.har{align-self:center;margin-top:-16px;font:900 20px var(--disp);color:#9b6b3a}
+@keyframes hstep{0%{opacity:.38;transform:scale(.9)}8%,26%{opacity:1;transform:scale(1.1)}36%,100%{opacity:.38;transform:scale(.9)}}
+@media (prefers-reduced-motion:reduce){.hst{animation:none;opacity:1;transform:none}}
+@media(max-width:859px){.hst{width:62px}.hst i,.hst i svg,.hst i .ic{width:34px!important;height:34px!important}.hst small{font-size:10.5px}}
+.hq{width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);background:#fff3d0;font:900 14px var(--disp);color:var(--ink);display:inline-grid;place-items:center;padding:0;cursor:pointer;vertical-align:middle;box-shadow:0 2px 0 var(--ink);flex:none}
+.hq:hover{background:#ffe08a}.wbx{display:flex;align-items:center;gap:6px}.howw .how{margin:10px 0}
+/* #202: the sealed auction: envelopes that open one by one */
+.auc.sealed .sexp{max-width:560px;margin:4px auto 8px;text-align:center;font:500 14px/1.35 var(--read)}
+.auc.sealed .env span{display:grid;place-items:center;min-height:28px}.auc.sealed .env span svg{width:28px!important;height:28px!important}
+.auc.sealed .env.open span{animation:envop .45s ease-out}.auc.sealed .env.open{background:rgba(255,236,170,.25)}
+@keyframes envop{0%{transform:rotateX(90deg) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.auc.sealed .sv5{grid-template-columns:repeat(4,1fr)!important}
+@media (prefers-reduced-motion:reduce){.auc.sealed .env.open span{animation:none}}
+/* #224: the yard, a tab of the house window: the yard painting with its buildings, the materials, a card for the chosen building */
+.yst{position:relative;width:100%;overflow-x:auto;border-radius:12px;border:2px solid var(--ink);scrollbar-width:none}.yst::-webkit-scrollbar{display:none}
+.ystg{position:relative;width:100%;min-width:560px;aspect-ratio:1200/470}.ystp{position:absolute;inset:0;width:100%;height:100%;display:block}
+.yb{position:absolute;padding:0;margin:0;background:none;border:0;cursor:pointer;transition:transform .15s}.yb svg{width:100%;height:100%;display:block;pointer-events:none;transition:filter .15s}
+.yb.off svg{filter:brightness(.35) saturate(.3) opacity(.85)}.yb.on svg{filter:drop-shadow(0 0 7px #ffd86b) drop-shadow(0 0 2px #fff6d0)}
+@media(hover:hover){.yb:hover{transform:translateY(-3px)}.yb:hover svg{filter:drop-shadow(0 0 8px #ffd86b)}.yb.off:hover svg{filter:brightness(.6) saturate(.6) drop-shadow(0 0 8px #ffd86b)}}
+.ylv{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);min-width:22px;height:22px;border-radius:11px;background:#fff3d0;border:2px solid var(--ink);display:grid;place-items:center;font-size:13px;font-style:normal;color:var(--ink)}.ylv.nb{background:#c8f0b0}
+.ywk{position:absolute;right:2%;top:4%;width:30%;max-width:34px;aspect-ratio:1;border-radius:50%;overflow:hidden;border:2px solid var(--ink);background:#fff}.ywk svg{width:100%;height:100%}
+.ymat{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 0;justify-content:center}.ymat span{display:inline-flex;align-items:center;gap:3px;font:800 15px var(--disp)}.ymat span svg{width:30px!important;height:30px!important}.ymat small{font:500 11px var(--read);opacity:.65}
+.ycard{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:start;background:#fffaf0;border:2px solid var(--ink);border-radius:12px;padding:8px 10px}.ycp{width:96px;height:104px;display:block}.ycp svg{width:100%;height:100%}.ycard h3{margin:0 0 2px}.ycard h3 small{font:600 13px var(--read);opacity:.7}
+.yup{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}.yc,.ycs .yc{display:inline-flex;align-items:center;gap:2px;font:700 13px var(--read);margin-right:6px}.yc svg{width:22px!important;height:22px!important}.yc.no{color:#b3382c}
+.ywr{margin-top:8px}.ywh{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}.ywh button{position:relative;width:46px;height:46px;border-radius:10px;border:2px solid #8d8271;background:#f3e6c4;padding:2px;cursor:pointer}.ywh button.on{border-color:var(--ink);background:#ffe9a8;box-shadow:0 0 0 2px #ffd86b}.ywh button i,.ywh button i svg{width:100%;height:100%;display:block}.ywh button span{font:600 11px var(--read)}.ywh u{position:absolute;right:-4px;top:-6px;background:#7bc35a;color:#fff;border-radius:8px;padding:0 4px;font:800 11px var(--disp);text-decoration:none;border:1.5px solid var(--ink)}
+.ysm{margin-top:10px;border-top:2px dashed rgba(0,0,0,.2);padding-top:8px}.ygr{display:grid;gap:6px}.yg{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;background:#fffaf0;border:1.5px solid #c9b78f;border-radius:10px;padding:4px 8px}.yg i svg{width:44px!important;height:44px!important}.yg small{display:block;font:500 12px var(--read);opacity:.8}.yg .ycs{grid-column:2/-1}.ye{font:700 11px var(--read);opacity:.5}
+.yhaul{margin:6px 0;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center}.yhaul span{display:inline-flex;align-items:center;gap:3px;font:700 14px var(--read)}.yhaul svg{width:26px!important;height:26px!important}
+@media(max-width:859px){.ycard{grid-template-columns:70px 1fr}.ycp{width:70px;height:76px}}
+/* #224: six tabs in the house window: two rows of three on a phone */
+@media(max-width:859px){.hs .tabs{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:4px}.hs .tabs button{min-width:0;padding-left:2px;padding-right:2px}}
 </style>
 </head>
 <body>
@@ -917,7 +951,7 @@ const moveSay=m=>{const n={};m[1].forEach(([w,k])=>n[w+k]=(n[w+k]||0)+1);return 
 function movePairs(l){const used=new Set(),out=[];for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++){if(used.has(i)||used.has(j)||!l[i].hero||!l[j].hero||l[i].hero===l[j].hero||Math.abs(l[i].row-l[j].row)>1||!moveOf(l[i].hero,l[j].hero))continue;used.add(i);used.add(j);out.push({i,j,m:moveOf(l[i].hero,l[j].hero)})}return out}
 
 // ---- units for hire: the first one is your hero, the others cost gold and have a smaller bag ----
-const capFor=n=>n<2?5:n===2?4:3,hireCost=(k,h)=>5+3*k+(isBeast(h)?2+(BEASTS[h].more||0):0),HIREHP=.42,TRAIN=.15;
+const capFor=n=>n<2?5:n===2?4:3,hireCost=(k,h)=>Math.max(2,5+3*k+(isBeast(h)?2+(BEASTS[h].more||0):0)-(typeof campOff==='function'?campOff():0)) /* #224: the yard's Mercenary Camp */,HIREHP=.42,TRAIN=.15;
 const hiredBag=h=>{if(isBeast(h))return BEASTS[h].cells.slice();const b=Array(COLS*ROWS).fill(0);for(let y=1;y<4;y++)for(let x=2;x<5;x++)b[key(x,y)]=1;return b};
 // the fewer you lead, the more each place left empty gives your hero
 const LONE={hp:.4,out:.22};
@@ -1776,7 +1810,7 @@ const NEMT=['the Unforgiving','the Grudge','Who Remembers','the Second Time','of
 // what this run's stall may hold: the old market, the crates you took, what is open for your hero. A run without perks has only the old market
 let poolWas='',poolIs=null;function poolNow(){if(!S.pl)return BASE;const k=JSON.stringify(S.pl);if(k!==poolWas){poolWas=k;poolIs=poolOf([...OLD,...S.pl.c.flatMap(inCrate)],S.pl.o.filter(painted))}return poolIs}
 // your people as they go into a fight, with what the workshop has made of their things
-const grown=o=>S.pl&&M.mast[o.id]?{...o,m:M.mast[o.id][0],tw:M.mast[o.id][1]}:o,mine=()=>S.units.map(u=>({...u,items:u.items.map(grown)}));
+const grown=o=>S.pl&&M.mast[o.id]?{...o,m:M.mast[o.id][0],tw:M.mast[o.id][1]}:o,mine=()=>S.units.map(u=>({...u,mods:S.rats?u.mods:gearIn(u.hero,u.mods),items:u.items.map(grown)})); /* #224: the gear from the yard's smithy */
 const dice=tag=>S.week?rngFrom(mixSeed(S.seed,S.round*64+S.rolls,tag)):Math.random; // on the road of the week everybody meets the same stall
 function stock(){if(S.rats)return ratStock();if(S.draft)return draftStock();const R=dice(21);const tw=S.town&&S.town.r===S.round&&TOWN[S.town.k],kinds=tw?tw.kinds(S):null; /* #200 (11 Dec): a town shop sells only its own kinds, a little better; every hero brings his own merchant */
  S.shop=Array.from({length:SLOTS+Math.min(2,S.mods.slot||0)+(S.xslot||0)-(S.curse&&S.curse.small?1:0)},(_,i)=>{const o=S.shop[i];if(o&&o.lock&&!o.sold)return o;const h=pick(S.units,R).hero;let s=rollSlot(S.round+(S.mods.odds||0)+(tw?2:0),h,R,S.mods.like,poolNow());for(let t=0;kinds&&t<40&&!ITEMS[s.id].k.some(k=>kinds.includes(k));t++)s=rollSlot(S.round+(S.mods.odds||0)+2,h,R,S.mods.like,poolNow());return{...s,by:h}});markThings([...S.shop.map(s=>s.id),...held().map(o=>o.id),...S.bench.map(o=>o.id)]);
@@ -1845,7 +1879,7 @@ function unitInfo(){const u=S.units[S.cur],H=HEROES[u.hero],free=capNow()-S.unit
 function info(){
  const b=$('#info');if(!b)return;const q=sel||hov,inBag=hands.pick&&!sel||q&&q.u&&!S.bench.some(o=>o.u===q.u),show=(h,on)=>{b.innerHTML=(phone()?`<button class="grab" data-a="infobig" aria-label="${infoBig?'Make it smaller':'Make it bigger'}"><u></u><span>${infoBig?'Smaller':'More'}</span></button>`:'')+h;on=on&&!(sel&&sel.q);b.classList.toggle('open',!!on);b.classList.toggle('big',infoBig);b.classList.remove('up');b.style.maxHeight='';if(on&&phone()&&!infoBig){const g=$('#grid'),room=g?innerHeight-g.getBoundingClientRect().bottom-10:999;if(inBag&&room<100){b.classList.add('up');const cr=$('.crewr');if(cr)b.style.maxHeight=Math.max(200,cr.getBoundingClientRect().top-9)+'px'}else if(inBag)b.style.maxHeight=Math.min(room,360)+'px'}}; /* #167 (11 Dec): on the phone the card of a thing sits at the bottom, under the bag, and its handle makes it bigger; on a very short phone a card of a thing in the bag goes to the top so it never lies on the bag */let id,lv=1,ac='',o=null;
  if(hands.pick&&!sel)return show(`<button class="ix" data-a="unsel" aria-label="Close">&times;</button><div class="wide"><h3>This bag</h3><p>Pull it by the handle or by an empty square, and everything on it comes along. Tap it twice to turn it. A pouch may also go to the side pocket or back to the stall.</p></div>`,!hands.still);
- if(q&&q.f==='shop'){const s=S.shop[q.i];if(s&&!s.sold){id=s.id;ac=`<button class="btn s" data-a="buy" ${cost(s)>S.gold?'disabled':''}>Buy ${cost(s)}</button><button class="btn s w" data-a="lock">${s.lock?'Let go':'Hold'}</button>${tricky('tobin')&&S.hag!==S.round&&!S.draft?`<button class="btn s w" data-a="haggle" data-tip="Tobin's trick: half price, once a round">Haggle ½</button>`:''}`}}
+ if(q&&q.f==='shop'){const s=S.shop[q.i];if(s&&!s.sold){id=s.id;ac=`<button class="btn s" data-a="buy" ${cost(s)>S.gold?'disabled':''}>Buy ${cost(s)}</button><button class="btn s w" data-a="lock">${s.lock?'Let go':'Hold'}</button>${howBtn('hold')}${tricky('tobin')&&S.hag!==S.round&&!S.draft?`<button class="btn s w" data-a="haggle" data-tip="Tobin's trick: half price, once a round">Haggle ½</button>`:''}`}}
  else if(q&&q.u){o=find(q.u);if(o){id=o.id;lv=o.lv;const inb=S.items.includes(o);ac=(inb||hanging().includes(o)?'':`<button class="btn s" data-a="place">Put in</button>`)+`<button class="btn s w" data-a="sell">Sell ${price(o)} ${IC.coin}</button>`+(S.rats||isPouch(id)?'':`<button class="btn s w" data-a="pawn">Pawn ${pawnPrice(o)} ${IC.coin}</button>`)+(S.round>1&&!S.rats&&canGem(id)?`<button class="btn s w" data-a="gems"><u class="gi">${gemSvg('garnet',2)}</u>Gem</button>`:'')+(S.live&&L.G.co&&friends4().length&&!isPouch(id)?'<button class="btn s w" data-a="give">Give</button>':'')}}
  if(id){const d=ITEMS[id],n=shape(id).cells.length;
   return show(`${sel?'<button class="ix" data-a="unsel" aria-label="Close">&times;</button>':''}<div class="big">${plan(id,phone()?84:150)}<small>${n} ${n===1?'square':'squares'}</small></div><div><h3>${d.n}</h3><span class="tag">${RAR[d.r]} ${d.k.join(', ')}</span>${o&&o.g?`<p class="gline"><u>${gemSvg(gemOf(o.g).k,gemOf(o.g).q)}</u>${gemName(o.g)}: ${gemSay(o.g)}</p>`:''}${S.pl&&M.mast[id]?`<p class="gline">Workshop, step ${stepOf(id)}${[...String(M.mast[id][1])].map(c=>': '+TWISTS[twistKind(id)][c-1][0].toLowerCase()).join('')}</p>`:''}${factRow(id,o)}${describe(id,lv).map(t=>`<p${t[0]==='★'?' class="star"':''}>${kw(t)}</p>`).join('')}${o&&o.u?realLine(o):''}${addRow(id,o)}${o&&o.u&&!S.rats?curseNear(o):''}${sel&&o&&o.u&&!S.rats?workBox(o):''}${S.rats&&!d.rat&&!isPouch(id)?`<p class="gline">${heldSay(id,lv)}</p>`:''}</div>${recipeRows(id)}<div class="ac">${sel?ac:''}</div>`,sel)}
@@ -1920,7 +1954,7 @@ function curseNear(o){const its=held();if(!its.includes(o))return'';const by=tou
  return`<p class="czl">${PICS.has('fx_hex')?`<i class="ti">${picIcon('fx_hex')}</i>`:''}Slowed ${Math.round(by.reduce((a,x)=>a+ITEMS[x.id].curse/2,0)*100)}% by ${[...new Set(by.map(x=>ITEMS[x.id].n))].join(' and ')} next to it.</p>`}
 // #177 (11 Dec): a common thing can be worked into a better one with a button: it says what it gives and how many places are left
 function workBox(o){if(ITEMS[o.id].r!==0||isPouch(o.id)||ITEMS[o.id].rat||o.lv!==1)return'';const to=mineAll().filter(t=>t.u!==o.u&&mayAdd(t,o)),[w,s]=ADDS[letterOf(o.id)];
- return`<div class="wbx wide"><button class="btn s wib" data-a="workpick" ${to.length?'':'disabled'} data-tip="${esc(`Work it into another thing: it is used up, and that thing keeps ${w.toLowerCase()}: ${s}, for good.`)}">${PICS.has('ic_workin')?picIcon('ic_workin'):sign('hammer')}<span>Work in<small>${to.length?`${w.toLowerCase()}: ${s}`:'no thing has room'}</small></span></button></div>`}
+ return`<div class="wbx wide">${howBtn('workin')}<button class="btn s wib" data-a="workpick" ${to.length?'':'disabled'} data-tip="${esc(`Work it into another thing: it is used up, and that thing keeps ${w.toLowerCase()}: ${s}, for good.`)}">${PICS.has('ic_workin')?picIcon('ic_workin'):sign('hammer')}<span>Work in<small>${to.length?`${w.toLowerCase()}: ${s}`:'no thing has room'}</small></span></button></div>`}
 const ACT={
  roll(){if(S.draft)return;const k=rollCost();if(S.gold<k)return;S.gold-=k;S.rolls++;stock();if(sel&&sel.f)sel=null;SFX.roll();draw()},
  buy(){sel&&sel.f==='shop'&&buy(sel.i)},lock(){const s=S.shop[sel.i];s.lock=!s.lock;SFX.turn();draw()},workpick(){const o=sel&&find(sel.u);if(!o)return;const to=mineAll().filter(t=>t.u!==o.u&&mayAdd(t,o));if(!to.length)return;hands.wf=o.u;sel=null;draw();to.forEach(t=>{const e=$(`#grid .it[data-u="${t.u}"],#bench [data-u="${t.u}"]`);e&&e.classList.add('wtg')});note(`Tap the thing to work ${ITEMS[o.id].n} into. It shines.`)},workin(b){const o=sel&&find(sel.u),t=find(+b.dataset.k);if(!o||!t||!mayAdd(t,o))return;keep();lose(o);joinTwo(t,o);hands.undo=hands.undo||[];draw()},townpick(b){const k=b.dataset.k;if(!TOWN[k]||!S)return;S.town={r:S.round,k};S.townAt=S.round;stock();save();dlg.close();SFX.forge&&SFX.forge();note(`${TOWN[k].n}: the stall sells its own things today.`);newDay(1)},buyslot(){const c=xslotCost();if(!c||S.gold<c)return shout(c?`A new place costs ${c} gold, you have ${S.gold}.`:'The stall is as long as it gets.',c?'gold':'');S.gold-=c;S.xslot=(S.xslot||0)+1;S.shop.push({...rollSlot(S.round+(S.mods.odds||0),pick(S.units,Math.random).hero,Math.random,S.mods.like,poolNow())});SFX.buy();save();draw()},trick(b){trickSheet(b.dataset.k)},
@@ -2008,7 +2042,7 @@ function bankOk(){if(!Array.isArray(S.bank))S.bank=[];S.bank=S.bank.filter(b=>b&
 function purseSheet(){if(!S)return;bankOk();const g=S.gold,it=interest(g),can=document.body.dataset.s==='shop'&&!S.rats,opts=[5,10,20].filter(v=>v<=g);
  sheet(`<div class="purse2"><h2>${picIcon('ic_coins')} Your gold: ${g}</h2>
  <div class="tr"><i>${picIcon('ic_coin')}</i><div><b>Interest</b><p>Gold you keep grows: <b>1 more for every ${INTPER}</b> you still have when the round ends, at most ${INTMAX}. Keep ${g} now: <b>+${it}</b> next round.${it<INTMAX?` Keep ${(it+1)*INTPER} for +${it+1}.`:''}</p></div></div>
- <div class="tr"><i>${picIcon(PICS.has('ic_bank')?'ic_bank':'ic_pawn')}</i><div><b>The bank</b><p>Put gold away for ${BANKR} rounds and get <b>30% more</b> back, always. No luck in it. Gold in the bank earns no interest and cannot be spent until it comes back.</p>
+ <div class="tr"><i>${picIcon(PICS.has('ic_bank')?'ic_bank':'ic_pawn')}</i><div><b>The bank</b>${howStrip('bank')}<p>Put gold away for ${BANKR} rounds and get <b>30% more</b> back, always. No luck in it. Gold in the bank earns no interest and cannot be spent until it comes back.</p>
  ${S.bank.length?`<ul class="bk2">${S.bank.map(b=>`<li>${b.v} in, <b>${bankBack(b.v)}</b> back ${b.r-S.round<=1?'after this round':`in ${b.r-S.round} rounds`}</li>`).join('')}</ul>`:''}
  ${can?`<div class="dep">${opts.length?opts.map(v=>`<button class="btn s" data-a="bankin" data-k="${v}">Put in ${v}, get ${bankBack(v)}</button>`).join(''):'<p class="note2">You need 5 gold to use the bank.</p>'}</div>`:'<p class="note2">The bank opens at the market.</p>'}</div></div>
  <button class="btn w" data-a="close">Done</button></div>`)}
@@ -2237,7 +2271,7 @@ function recipeRows(id){const from=MADE[id],to=usesOf(id).filter(q=>q[2]>-5),o={
 // the recipe page: how it is made, and everything it goes into. Every tile leads on to its own page
 let craftWay=[];
 function craftPage(id){const from=MADE[id],to=usesOf(id),d=ITEMS[id];const under=from?from.filter((x,k)=>MADE[x]&&from.indexOf(x)===k):[];
- sheet(`<div class="cfh">${craftWay.length?`<button class="btn s w" data-a="craftback" aria-label="Back">${IC.undo}</button>`:'<u></u>'}<h2>${d.n}</h2><button class="ix2" data-a="close" aria-label="Close">&times;</button></div><div class="cfi"><span class="cfp">${thumb(id,phone()?72:96,0,{bare:1})}</span><div><p class="cfd"><b>${RAR[d.r]}</b> ${d.k.join(', ')}${d.own?`, only ${HEROES[d.own].n} finds it`:''}.</p>${describe(id).map(t=>`<p class="cfd">${t}</p>`).join('')}</div></div>
+ sheet(`<div class="cfh">${craftWay.length?`<button class="btn s w" data-a="craftback" aria-label="Back">${IC.undo}</button>`:'<u></u>'}<h2>${d.n} ${howBtn('forge')}</h2><button class="ix2" data-a="close" aria-label="Close">&times;</button></div><div class="cfi"><span class="cfp">${thumb(id,phone()?72:96,0,{bare:1})}</span><div><p class="cfd"><b>${RAR[d.r]}</b> ${d.k.join(', ')}${d.own?`, only ${HEROES[d.own].n} finds it`:''}.</p>${describe(id).map(t=>`<p class="cfd">${t}</p>`).join('')}</div></div>
  ${from?`<h3>How it is made</h3>${eqRow(from[0],from[1],id,id)}${under.map(x=>eqRow(MADE[x][0],MADE[x][1],x,id)).join('')}`:`<p class="cfd">${d.r<1?'Nobody makes it. It lies on the stall.':'Nobody knows how it is made.'}</p>`}${to.length?`<h3>What it goes into</h3>${to.map(([w,r])=>eqRow(id,w,r,id)).join('')}`:d.r===0?`<h3>What it goes into</h3><p class="cfd">Nothing of its own. Lay it on another thing to work it in: ${ADDS[letterOf(id)][1]}.</p>`:''}`,'cft')}
 Object.assign(ACT,{craft(b){const k=b.dataset.k,now=dlg.open&&dlg.dataset.craft;if(now&&now!==k)craftWay.push(now);else if(!now)craftWay=[];SFX.page();craftPage(k);dlg.dataset.craft=k},craftback(){const k=craftWay.pop();if(k){SFX.page();craftPage(k);dlg.dataset.craft=k}}});
 // ---- what was worked into a thing ----
@@ -2440,6 +2474,19 @@ if(window.kdApp&&kdApp.saveReport&&typeof NET!=='undefined'&&NET.tap)NET.tap('kn
 // #225 (11 Dec): in a fight a tap on a thing in a bag shows its card
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('#eye .it[data-id],#eye2 .it[data-id]');if(!b||!ITEMS[b.dataset.id])return;tipAt(b,`<div class="rtc">${rtCard(b.dataset.id)}</div>`)});
 
+// #201 (11 Dec): how it works, in a small picture that plays itself: the steps light up one after another, with painted pictures
+const HOW={
+ pawn:{n:'The pawnshop',t:'Need gold now? Pawn a thing: you get its full price at once. Within a few rounds you can fetch it back for 2 gold more. If you do not, the pawnbroker keeps it.',s:[['sword','Pawn a thing'],['ic_coins','Its full price, now'],['ic_timer','Up to {PD} rounds'],['ic_coin','2 gold more'],['sword','Yours again']]},
+ bank:{n:'The bank',t:'Put gold away: it comes back with 30% more after {BR} rounds, always. No luck in it. While it is in the bank you cannot spend it.',s:[['ic_coins','Put gold in'],['ic_bank','It waits in the bank'],['ic_timer','A few rounds'],['ic_coins','30% more back']]},
+ workin:{n:'Work in',t:'A common thing can be worked into another thing. It is used up, and the other thing keeps a small bonus for good. A thing takes up to 3.',s:[['apple','A common thing'],['ic_workin','Work it in'],['sword','The other thing'],['ic_magic','+ a bonus, for good (1 of 3)']]},
+ forge:{n:'Forge',t:'Two things that belong together become one better thing. Put one on the other, or press Forge on its card.',s:[['sword','One thing'],['whetstone','and its partner'],['ic_forge','Forge'],['captain','One better thing']]},
+ hold:{n:'Hold',t:'Hold a thing on the stall: it stays there for the next round instead of being swapped for new things. Buy it when you have the gold.',s:[['ic_stall','A thing on the stall'],['ic_lock','Hold it'],['ic_timer','Next round'],['ic_stall','Still there for you']]}};
+const howN=t=>t.replace('{PD}',PAWNDAYS).replace('{BR}',BANKR);
+function howStrip(k){const H=HOW[k];if(!H)return'';const ic=x=>ITEMS[x]?thumb(x,40,0,{bare:1}):PICS.has(x)?picIcon(x):'';return`<div class="how" aria-hidden="true">${H.s.map(([x,c],i)=>`${i?'<b class="har">›</b>':''}<span class="hst" style="--i:${i};--n:${H.s.length}"><i>${ic(x)}</i><small>${howN(c)}</small></span>`).join('')}</div>`}
+function howSheet(k){const H=HOW[k];if(!H)return;sheet(`<div class="howw"><h2>${H.n}: how it works</h2>${howStrip(k)}<p>${howN(H.t)}</p><button class="btn w" data-a="close">Got it</button></div>`)}
+Object.assign(ACT,{how(b){howSheet(b.dataset.k)}});
+const howBtn=(k,lbl)=>`<button class="hq" data-a="how" data-k="${k}" aria-label="How ${lbl||HOW[k].n} works" data-tip="How it works">?</button>`;
+
 // made by mksounds.py, do not edit: the sounds that are there
 const SNDS=[];
 
@@ -2555,9 +2602,9 @@ function runOver(cups,won,head,o={}){
  M.trunk.forEach(t=>{if(S.ks.includes(t.id))t.b+=cups});if(won&&!S.live){M.best=Math.max(M.best,trail);if(M.trail===trail)M.trail=Math.min(TRAILS,trail+1)}
  const left=Object.keys(ARTS).filter(k=>artReady(k)&&(M.arts[k]||0)<5).sort(()=>Math.random()-.5);let offer=[];if(cups>=WINS)offer=left.slice(0,3);else if(cups>=4&&Math.random()<.35)offer=left.slice(0,1);if(offer.length===1)artWin(offer[0]);
  const ids=[...new Set([...held(),...hanging(),...S.bench].map(i=>i.id))].filter(id=>!isPouch(id)&&!ITEMS[id].rat&&!M.trunk.some(t=>t.id===id)).sort((a,b)=>ITEMS[b].r-ITEMS[a].r||ITEMS[b].c-ITEMS[a].c);
- haul={cups,souls,crowns,fell,head,won,offer,art:null,ids,keep:null,back:o.back,local:o.local};S.phase='over';if(!S.live)save();saveMeta();haulSheet()}
+ const yh=yardHaul(cups,won,S.hero); /* #224: the yard gets its materials */haul={cups,souls,crowns,fell,head,won,offer,art:null,ids,keep:null,back:o.back,local:o.local,yh};S.phase='over';if(!S.live)save();saveMeta();haulSheet()}
 function haulSheet(){const h=haul,may=id=>h.cups>=keepNeeds(id);
- sheet(`<div class="banr ${h.won?'win':'lose'}">${h.head}</div><p class="f earn">${soulTag('+'+h.souls)}${h.crowns?crownTag('+'+h.crowns):''}</p><p>${h.fell} souls fell in the fights${h.cups?`, ${h.cups} trophies made it more`:''}.${h.crowns?' Crowns buy new heroes.':' Crowns come from 4 trophies on.'}</p>
+ sheet(`<div class="banr ${h.won?'win':'lose'}">${h.head}</div><p class="f earn">${soulTag('+'+h.souls)}${h.crowns?crownTag('+'+h.crowns):''}</p>${h.yh&&h.yh.html||''}<p>${h.fell} souls fell in the fights${h.cups?`, ${h.cups} trophies made it more`:''}.${h.crowns?' Crowns buy new heroes.':' Crowns come from 4 trophies on.'}</p>
  ${h.offer.length>1?`<h3 style="font-size:20px">Pick one artifact</h3><div class="of">${h.offer.map(k=>`<button class="ofr${h.art===k?' on':''}" data-a="art" data-k="${k}"><i>${artSvg(k)}</i><b>${ARTS[k].n}</b><span>${M.arts[k]?`<b>You have it: it goes to Lv ${M.arts[k]+1}.</b> `:''}${powerSay(artPower(k,Math.min(5,(M.arts[k]||0)+1))).join(' ')}</span></button>`).join('')}</div>`:h.offer.length?`<h3 style="font-size:20px">${M.arts[h.offer[0]]>1?`Once more, so it is Lv ${M.arts[h.offer[0]]} now`:'You found an artifact'}</h3><div class="tr on"><i>${artSvg(h.offer[0])}</i><div><b>${ARTS[h.offer[0]].n}</b><p>${powerSay(artPower(h.offer[0],M.arts[h.offer[0]])).join(' ')}</p></div></div>`:''}
  ${h.ids.length?`<h3 style="font-size:20px">Save one thing for next time</h3><div class="sv">${h.ids.map(id=>`<button class="sq${h.keep===id?' on':''}" data-a="keep" data-k="${id}" ${may(id)?'':'disabled'} aria-label="${esc(ITEMS[id].n)}">${pic(id,42)}${may(id)?'':`<b class="lv f">${keepNeeds(id)} ${IC.cup}</b>`}</button>`).join('')}</div><p>${h.keep?`<b>${ITEMS[h.keep].n}</b> goes into your trunk at Lv 1.`:'Rarer things need more trophies in one run before you can keep them.'}</p>`:''}
  <button class="btn" data-a="home" ${h.offer.length>1&&!h.art?'disabled':''}>${h.back&&!h.local?'Back to the table':'Go home'}</button>`)}
@@ -2584,6 +2631,84 @@ Object.assign(ACT,{
  art(b){haul.art=b.dataset.k;SFX.buy();const y=dlg.scrollTop;haulSheet();dlg.scrollTop=y},keep(b){haul.keep=haul.keep===b.dataset.k?null:b.dataset.k;SFX.soft();const y=dlg.scrollTop;haulSheet();dlg.scrollTop=y},
  home(){const h=haul;haul=null;if(h.art)artWin(h.art);if(h.keep){M.trunk.push({id:h.keep,b:0});if(M.bring.length<keepSlots(M))M.bring.push(h.keep)}saveMeta();dlg.close();h.back?h.back():startScreen()}
 });
+
+// #224 (11 Dec): THE YARD, the home between runs. His Hustle Castle wish, done the way that fits short runs (Wildfrost, Loop Hero, Backpack Hero do it like this):
+// every run brings materials home from the buildings, a hero who stays home can work in one and the right hero doubles it,
+// the Smithy makes gear for the heroes from the materials, the Enchanter's Tent puts stars on gear, the Storehouse holds more, the Mercenary Camp hires cheaper.
+// Everything you see is painted by Codex (list/yard.txt).
+const MATS={iron:['Iron Ore','miron'],wood:['Timber','mwood'],hide:['Leather','mhide'],herb:['Dried Herbs','mherb'],dust:['Blue Dust','mdust'],gold:['Nugget','mgold']};
+const YARD={
+ mine:{n:'The Mine',p:'ymine',at:[130,565,175],mk:{iron:2,gold:.5},likes:['brona','grum'],t:'Iron ore, and now and then a nugget.'},
+ saw:{n:'The Sawmill',p:'ysaw',at:[365,565,160],mk:{wood:2},likes:['wick','edric'],t:'Timber, for building and for bows.'},
+ tan:{n:'The Tannery',p:'ytan',at:[600,565,175],mk:{hide:2},likes:['halda','nix'],t:'Leather for boots, gloves and jerkins.'},
+ garden:{n:'The Herb Garden',p:'ygarden',at:[835,565,175],mk:{herb:2},likes:['mirel','agna'],t:'Dried herbs. The smith quenches steel in them.'},
+ well:{n:'The Whispering Well',p:'ywell',at:[1070,565,175],mk:{dust:1},likes:['ysra','odila'],t:'Blue dust for enchanting. It whispers. Do not answer.'},
+ smith:{n:'The Smithy',p:'ysmith',at:[220,778,225],likes:['brona','grum'],t:'Makes gear for your heroes. A higher smithy makes better gear.'},
+ tent:{n:"The Enchanter's Tent",p:'ytent',at:[480,778,235],likes:['ysra','odila'],t:'Blue dust puts stars on gear: each star makes a piece 25% stronger.'},
+ store:{n:'The Storehouse',p:'ystore',at:[740,778,215],likes:['grum','tobin'],t:'Room for more of every material.'},
+ camp:{n:'The Mercenary Camp',p:'ycamp',at:[1000,778,215],likes:['cas','nix'],t:'People for hire cost 1 gold less on your runs for every level.'}};
+const YMAX=5,YVIEW={y0:330,h:470};
+// gear: one piece per slot and hero; tier 1-6 (the hero's own weapon 1-3); stars 0-3 from the tent
+const GSLOT={head:['ghead','Head','hp',.012,'health'],body:['gbody','Body','hp',.015,'health'],hand:['ghand','Hands','dp',.012,'damage'],foot:['gfoot','Feet','w',.008,'weapon speed'],ring:['gring','Ring','crit',.008,'crit chance'],weap:['w','Own weapon','dp',.025,'damage']};
+const OWNW=['brona','edric','agna','tobin','mirel','wick','ysra'],GTIER=['Patched','Iron','Steel','Silver','Dragon','Starmetal'];
+const gPic=(s,h,t)=>s==='weap'?'w'+h+t:GSLOT[s][0]+t;
+function yd(){const f={b:{mine:1,saw:1},w:{},m:{},c:{},g:{},last:null};let y=M.yard;if(!y||typeof y!=='object')y=M.yard=f;
+ const n=(v,lo,hi)=>Math.max(lo,Math.min(hi,Math.floor(+v||0)));y.b=y.b&&typeof y.b==='object'?y.b:{...f.b};for(const k of Object.keys(y.b))if(!YARD[k])delete y.b[k];else y.b[k]=n(y.b[k],0,YMAX);
+ y.w=y.w&&typeof y.w==='object'?y.w:{};for(const k of Object.keys(y.w))if(!YARD[k]||!M.heroes.includes(y.w[k]))delete y.w[k];
+ y.m=y.m&&typeof y.m==='object'?y.m:{};y.c=y.c&&typeof y.c==='object'?y.c:{};for(const k of Object.keys(MATS)){y.m[k]=n(y.m[k],0,9999);y.c[k]=Math.max(0,Math.min(.999,+y.c[k]||0))}for(const k of Object.keys(y.m))if(!MATS[k])delete y.m[k];
+ y.g=y.g&&typeof y.g==='object'?y.g:{};for(const h of Object.keys(y.g)){if(!HEROES[h]||typeof y.g[h]!=='object'){delete y.g[h];continue}for(const s of Object.keys(y.g[h])){const p=y.g[h][s];if(!GSLOT[s]||!p||typeof p!=='object'||(s==='weap'&&!OWNW.includes(h))){delete y.g[h][s];continue}p.t=n(p.t,1,s==='weap'?3:6);p.s=n(p.s,0,3)}}
+ return y}
+function ylv(k){return yd().b[k]||0}
+function ycap(){return 30+30*ylv('store')}
+function campOff(){return ylv('camp')}
+// building cost to go from level L to L+1: souls and materials, more of the rare ones higher up
+function yCost(k,L=ylv(k)){const n=L+1,c={souls:Math.round(18*Math.pow(n,1.6)),wood:3*n};if(L>=1)c.iron=2*L;if(L>=2)c.herb=L;if(L>=3)c.dust=L-2;if(L>=4)c.gold=L-3;if(k==='saw'&&L===0)delete c.iron;return c}
+// gear cost for tier t
+function gCost(s,t){const c={souls:10*t,iron:2*t};if(s==='head')c.iron+=t;if(s==='body')c.hide=2*t;if(s==='hand'){c.hide=t;c.iron+=t}if(s==='foot')c.hide=2*t;if(s==='ring'){c.gold=t;c.iron=t}if(s==='weap'){c.wood=2*t;c.gold=t;c.iron=3*t}if(t>=3)c.herb=t-1;if(t>=4)c.dust=t-3;return c}
+const eCost=s=>({souls:15*(s+1),dust:2*(s+1),herb:s+1});
+const canPay=c=>Object.entries(c).every(([k,v])=>k==='souls'?M.souls>=v:(yd().m[k]||0)>=v);
+function payIt(c){for(const[k,v]of Object.entries(c)){if(k==='souls')M.souls-=v;else yd().m[k]-=v}}
+const costTag=c=>Object.entries(c).map(([k,v])=>k==='souls'?`<span class="yc${M.souls<v?' no':''}">${v} ${IC.soul}</span>`:`<span class="yc${(yd().m[k]||0)<v?' no':''}" title="${MATS[k][0]}">${v} ${picIcon(MATS[k][1])}</span>`).join('');
+function maxTier(s){return s==='weap'?Math.min(3,Math.floor((ylv('smith')+1)/2)):Math.min(6,ylv('smith')+1)}
+// what a hero's gear gives in a fight: added to the hero's own mods
+function gearMods(h){const g=yd().g[h],o={};if(!g)return o;for(const[s,p]of Object.entries(g)){const[,, key,per]=GSLOT[s];o[key]=(o[key]||0)+per*p.t*(1+.25*p.s)}return o}
+function gearIn(h,mods){const g=gearMods(h);if(!Object.keys(g).length)return mods;const o={...(mods||{})};for(const[k,v]of Object.entries(g))o[k]=(o[k]||0)+v;return o}
+// every run brings materials home: score 0..1 from the trophies, the worker doubles it (the right hero) or adds half (anyone), the hero who went on the run does not work
+function yardHaul(cups,won,hero){const y=yd(),got={},score=Math.min(1,(cups||0)/WINS),f=.6+.8*score+(won?.2:0),cap=ycap();
+ for(const[k,B]of Object.entries(YARD)){const L=y.b[k]||0;if(!L||!B.mk)continue;const w=y.w[k]&&y.w[k]!==hero?y.w[k]:null,wm=w?(B.likes.includes(w)?2:1.5):1;
+  for(const[m,v]of Object.entries(B.mk)){const x=v*L*f*wm+(y.c[m]||0),n=Math.floor(x);y.c[m]=x-n;if(!n)continue;const add=Math.max(0,Math.min(n,cap-(y.m[m]||0)));y.m[m]=(y.m[m]||0)+add;if(add)got[m]=(got[m]||0)+add}}
+ y.last=got;const l=Object.entries(got);return{got,html:l.length?`<div class="yhaul"><b>Your yard:</b> ${l.map(([m,v])=>`<span>${picIcon(MATS[m][1])} +${v} ${MATS[m][0]}</span>`).join('')}</div>`:''}}
+// ---- the Yard tab in the house window ----
+function yPos(k){const[x,f,H]=YARD[k].at,b=YBOX[YARD[k].p]||[0,0,780,852],W=H*b[2]/b[3];return`left:${((x-W/2)/12).toFixed(2)}%;top:${((f-H-YVIEW.y0)/YVIEW.h*100).toFixed(2)}%;width:${(W/12).toFixed(2)}%;height:${(H/YVIEW.h*100).toFixed(2)}%;z-index:${Math.round(f/10)}`}
+const YBOX={"ymine":[40,36,696,792],"ysaw":[26,78,728,748],"ytan":[28,40,724,792],"ygarden":[44,36,674,790],"ywell":[32,40,698,792],"ysmith":[48,30,678,792],"ytent":[50,42,650,790],"ystore":[52,34,666,790],"ycamp":[38,68,702,716]}; /* where each building stands in its painting (measured) */
+const yFig=k=>{const p=YARD[k].p,b=YBOX[p]||[0,0,780,852];return PICS.has(p)?`<svg viewBox="${b.join(' ')}" aria-hidden="true">${picTag(p,780,852)}</svg>`:`<b class="f">${YARD[k].n}</b>`};
+function yardRoom(){const y=yd();if(!YARD[room.k])room.k='mine';const k=room.k,B=YARD[k],L=y.b[k]||0,cap=ycap();
+ const stage=`<div class="yst"><div class="ystg"><svg class="ystp" viewBox="0 ${YVIEW.y0} 1200 ${YVIEW.h}" preserveAspectRatio="none" aria-hidden="true">${PICS.has('yhome')?picTag('yhome',1200,800):''}</svg>${Object.keys(YARD).map(q=>`<button class="yb${(y.b[q]||0)?'':' off'}${q===k?' on':''}" style="${yPos(q)}" data-a="house" data-k="yard" data-s="${q}" aria-label="${esc(YARD[q].n)}, ${(y.b[q]||0)?'level '+y.b[q]:'not built'}" aria-pressed="${q===k}">${yFig(q)}${(y.b[q]||0)?`<i class="ylv f">${y.b[q]}</i>`:`<i class="ylv f nb">+</i>`}${y.w[q]?`<i class="ywk">${faceSvg(y.w[q],0)}</i>`:''}</button>`).join('')}</div></div>`;
+ const mats=`<div class="ymat">${Object.entries(MATS).map(([m,[n,p]])=>`<span title="${n}">${picIcon(p)}<b>${y.m[m]||0}</b><small>/${cap}</small></span>`).join('')}</div>`;
+ const per=B.mk?Object.entries(B.mk).map(([m,v])=>`${(v*Math.max(1,L)).toFixed(v*Math.max(1,L)%1?1:0)} ${MATS[m][0]}`).join(' and '):'';
+ const work=`<div class="ywr"><b>Who works here</b><div class="ywh">${['',...M.heroes].map(h=>`<button class="${(y.w[k]||'')===h?'on':''}${h&&B.likes.includes(h)?' lk':''}" data-a="ywork" data-k="${k}" data-s="${h}" aria-label="${h?HEROES[h].n:'Nobody'}">${h?`<i>${faceSvg(h,0)}</i>${B.likes.includes(h)?'<u>×2</u>':''}`:'<span>nobody</span>'}</button>`).join('')}</div><p class="note2">${B.mk?`A worker makes it 1.5 times as much, ${B.likes.map(h=>HEROES[h].n).join(' or ')} twice as much. `:`${B.likes.map(h=>HEROES[h].n).join(' or ')} working here gets a fifth of the materials back. `}The hero you take on a run does not work that time.</p></div>`;
+ const up=L<YMAX?`<div class="yup"><button class="btn" data-a="yup" data-k="${k}" ${canPay(yCost(k))?'':'disabled'}>${L?`To level ${L+1}`:'Build it'}</button><span>${costTag(yCost(k))}</span></div>`:'<p class="note2">The highest level.</p>';
+ const card=`<div class="ycard"><i class="ycp">${yFig(k)}</i><div><h3>${B.n} ${L?`<small>level ${L}</small>`:'<small>not built</small>'}</h3><p>${B.t}${B.mk&&L?` Every run: about <b>${per}</b> (more for more trophies).`:''}${k==='store'?` Each material: up to <b>${cap}</b>.`:''}${k==='camp'&&L?` Hiring costs <b>${L} gold less</b>.`:''}</p>${up}</div></div>`;
+ const extra=k==='smith'&&L?smithRoom():k==='tent'&&L?tentRoom():'';
+ const hasWork=B.mk||k==='smith'||k==='tent';
+ return`<p class="note2">Every run brings materials home from your buildings: more for more trophies. Build, put your heroes to work, and let the smithy make them gear.</p>${stage}${mats}${card}${L&&hasWork?work:''}${extra}${y.last&&Object.keys(y.last).length?`<p class="note2">Last run brought: ${Object.entries(y.last).map(([m,v])=>`${v} ${MATS[m][0]}`).join(', ')}.</p>`:''}`}
+let yHero=null;
+function smithRoom(){const y=yd(),h=yHero&&M.heroes.includes(yHero)?yHero:M.hero,g=y.g[h]||{};
+ return`<div class="ysm"><h3>Gear for ${HEROES[h].n}</h3><div class="ywh">${M.heroes.map(q=>`<button class="${q===h?'on':''}" data-a="ygh" data-k="${q}" aria-label="${HEROES[q].n}"><i>${faceSvg(q,0)}</i></button>`).join('')}</div>
+ <div class="ygr">${Object.keys(GSLOT).filter(s=>s!=='weap'||OWNW.includes(h)).map(s=>{const p=g[s],t=p?p.t:0,top=s==='weap'?3:6,nx=t+1,mx=maxTier(s),c=gCost(s,nx),[,sn,,perv,say]=GSLOT[s];
+  return`<div class="yg"><i>${p&&PICS.has(gPic(s,h,t))?picIcon(gPic(s,h,t)):`<span class="ye">${sn}</span>`}</i><div><b>${p?`${s==='weap'?['Old','Good','Star'][t-1]:GTIER[t-1]} ${sn.toLowerCase()}${p.s?' '+'★'.repeat(p.s):''}`:`No ${sn.toLowerCase()}`}</b><small>${p?`+${(perv*t*(1+.25*p.s)*100).toFixed(1)}% ${say}`:`${sn}: ${say}`}</small></div>${t>=top?'<small class="note2">best there is</small>':nx>mx?`<small class="note2">a bigger smithy makes the next one</small>`:`<button class="btn s" data-a="ygear" data-k="${s}" data-s="${h}" ${canPay(c)?'':'disabled'}>${t?'Better':'Make'}</button><span class="ycs">${costTag(c)}</span>`}</div>`}).join('')}</div></div>`}
+function tentRoom(){const y=yd(),h=yHero&&M.heroes.includes(yHero)?yHero:M.hero,g=y.g[h]||{},L=ylv('tent');
+ const l=Object.entries(g);return`<div class="ysm"><h3>Stars for ${HEROES[h].n}'s gear</h3><div class="ywh">${M.heroes.map(q=>`<button class="${q===h?'on':''}" data-a="ygh" data-k="${q}" aria-label="${HEROES[q].n}"><i>${faceSvg(q,0)}</i></button>`).join('')}</div>
+ ${l.length?`<div class="ygr">${l.map(([s,p])=>{const c=eCost(p.s);return`<div class="yg"><i>${PICS.has(gPic(s,h,p.t))?picIcon(gPic(s,h,p.t)):''}</i><div><b>${GSLOT[s][1]} ${'★'.repeat(p.s)}${'☆'.repeat(3-p.s)}</b></div>${p.s>=3?'<small class="note2">three stars</small>':p.s+1>L?'<small class="note2">a bigger tent puts the next star</small>':`<button class="btn s" data-a="yench" data-k="${s}" data-s="${h}" ${canPay(c)?'':'disabled'}>Add a star</button><span class="ycs">${costTag(c)}</span>`}</div>`}).join('')}</div>`:'<p class="note2">No gear yet. The smithy makes it.</p>'}</div>`}
+const yBack=c=>{const y=yd();for(const[k,v]of Object.entries(c))if(k!=='souls')y.m[k]=Math.min(ycap(),(y.m[k]||0)+Math.floor(v/5))};
+const yGood=k=>{const w=yd().w[k];return w&&YARD[k].likes.includes(w)};
+Object.assign(ACT,{
+ yup(b){const k=b.dataset.k,L=ylv(k),c=yCost(k);if(!YARD[k]||L>=YMAX||!canPay(c))return;payIt(c);yd().b[k]=L+1;SFX.forge();saveMeta();house('yard',k);note(`${YARD[k].n}: ${L?'level '+(L+1):'built'}!`)},
+ ywork(b){const k=b.dataset.k,h=b.dataset.s,y=yd();if(!YARD[k]||!ylv(k))return;if(h&&!M.heroes.includes(h))return;for(const q of Object.keys(y.w))if(y.w[q]===h)delete y.w[q];if(h)y.w[k]=h;else delete y.w[k];SFX.soft();saveMeta();house('yard',k)},
+ ygh(b){if(M.heroes.includes(b.dataset.k))yHero=b.dataset.k;SFX.soft();house('yard',room.k)},
+ ygear(b){const s=b.dataset.k,h=b.dataset.s,y=yd();if(!GSLOT[s]||!M.heroes.includes(h)||(s==='weap'&&!OWNW.includes(h)))return;const p=(y.g[h]||{})[s],t=(p?p.t:0)+1;if(t>maxTier(s))return;const c=gCost(s,t);if(!canPay(c))return;payIt(c);if(yGood('smith'))yBack(c);y.g[h]=y.g[h]||{};y.g[h][s]={t,s:p?p.s:0};SFX.forge();saveMeta();house('yard','smith');note(`${HEROES[h].n} gets ${GSLOT[s][1].toLowerCase()} gear, tier ${t}.`)},
+ yench(b){const s=b.dataset.k,h=b.dataset.s,p=((yd().g[h]||{})[s]);if(!p||p.s>=3||p.s+1>ylv('tent'))return;const c=eCost(p.s);if(!canPay(c))return;payIt(c);if(yGood('tent'))yBack(c);p.s++;SFX.forge();saveMeta();house('yard','tent');note('A star on it. It glows a little. Not too much.')}});
+TABS.push(['yard','Yard']);ROOMS.yard=()=>yardRoom();
 
 // ===== WHAT HAPPENS ROUND THE MARKET: days, the hero's road, auctions, gifts and thieves =====
 // #210 (11 Dec): a note about things you got shows their pictures
@@ -2612,10 +2737,14 @@ let A=null,aucT=0;
 function aucOpen(){const R=rngFrom(mixSeed(S.seed,S.round,77)),G=S.live?L.G:null,names=[];
  const who=G?G.seats.map((s,i)=>({n:s.n,h:s.h,v:i,bot:!!s.bot,me:i===L.seat})):[{n:'You',h:S.hero,v:0,me:true},...[1,2,3].map(v=>{let h,n;do{h=pick(HL,R);n=pick(RIVALS[h],R)}while(names.includes(n));names.push(n);return{n,h,v,bot:true}})];
  who.forEach(w=>{w.bid=0;w.out=false;if(w.bot)w.lim=Math.floor(GOLD[S.round-1]*(.4+R()*.55))});
- A={r:S.round,x:aucThing(S.seed,S.round),who,t0:Date.now(),last:Date.now(),top:0,over:null};if(G){L.stage='auction';pub({au:[S.round,0,0],st:'a',r:S.round})}
+ A={r:S.round,x:aucThing(S.seed,S.round),who,t0:Date.now(),last:Date.now(),top:0,over:null};if(!G&&(S.sealNext||R()<.4)){A.sealed=1;A.my=Math.min(S.gold,Math.max(1,Math.round(ITEMS[A.x.id].c*(A.x.lv||1)*.6)));S.sealNext=0} /* #202: a sealed auction: one secret offer each */if(G){L.stage='auction';pub({au:[S.round,0,0],st:'a',r:S.round})}
  document.body.dataset.s='auc';aucDraw();clearInterval(aucT);aucT=setInterval(aucTick,250)}
 const aucLead=()=>A.who.reduce((a,w)=>w.bid>(a?a.bid:0)?w:a,null);
-function aucTick(){if(!A||!S)return clearInterval(aucT);if(A.over)return;const now=Date.now(),G=S.live&&L?L.G:null;let rank=0;
+// #202 (11 Dec): sealed bids. Everybody writes ONE secret offer. Then the envelopes open one by one: the highest wins and pays 1 more than the next offer (never more than his own)
+function sealOpen(){const R=rngFrom(mixSeed(S.seed,S.round,79)),me=A.who.find(w=>w.me);me.bid=A.seal?A.my:0;me.out=!A.seal;
+ A.who.forEach(w=>{if(w.bot){const r=R();w.bid=r<.2?0:Math.max(1,Math.floor(w.lim*(.45+R()*.5)));w.out=!w.bid}});A.rev=Date.now();SFX.page&&SFX.page();aucDraw()}
+function sealEnd(){const l=A.who.filter(w=>w.bid>0).sort((a,b)=>b.bid-a.bid||(a.me?-1:b.me?1:0)),top=l[0];if(!top)return aucEnd(-1,0);const v=Math.min(top.bid,(l[1]?l[1].bid:0)+1);aucEnd(top.v,v)}
+function aucTick(){if(!A||!S)return clearInterval(aucT);if(A.over)return;if(A.sealed){const now=Date.now();A.left=Math.max(0,Math.ceil((A.t0+20000-now)/1000));if(!A.rev&&(A.seal||now>=A.t0+20000))sealOpen();else if(A.rev&&now>=A.rev+A.who.length*650+900)sealEnd();else aucDraw();return}const now=Date.now(),G=S.live&&L?L.G:null;let rank=0;
  if(G){const P=people(),here=P.filter(p=>G.seats.some(s=>s.k===p.k));rank=here.findIndex(p=>p.me);
   P.forEach(p=>{const w=A.who[G.seats.findIndex(s=>s.k===p.k)];if(w&&!w.me&&Array.isArray(p.au)&&p.au[0]===A.r){w.bid=Math.max(w.bid,Math.min(999,+p.au[1]||0));w.out=!!p.au[2]}
    if(!p.me&&Array.isArray(p.ab)&&p.ab[0]===A.r)A.who.forEach((w,i)=>{if(w.bot)w.bid=Math.max(w.bid,+p.ab[i+1]||0)})});
@@ -2630,12 +2759,19 @@ function aucTick(){if(!A||!S)return clearInterval(aucT);if(A.over)return;const n
 function aucEnd(w,v){if(!A||A.over)return;clearInterval(aucT);const W=A.who[w];A.over={w,v};if(S.live)pub({AU:{g:L.G.id,r:A.r,w,v}});
  if(W&&W.me){S.gold=Math.max(0,S.gold-v);take(A.x.id,A.x.lv);SFX.forge()}else SFX.no();S.au=A.r;save();aucDraw();
  const r=A.r;setTimeout(()=>{if(!S||S.round!==r||!A)return;A=null;if(S.live){L.stage='shop';L.start=Date.now();pub({st:'s',au:null,ab:null})}newDay()},!S.live&&A.who.some(w=>w.me&&w.out)?1100:2600)} /* #159: out of it, no long wait either */
-function aucDraw(){const d=ITEMS[A.x.id],top=aucLead(),me=A.who.find(w=>w.me),o=A.over,W=o&&A.who[o.w],can=n=>!o&&!me.out&&S.gold>=A.top+n&&top!==me;
+function aucDraw(){const d=ITEMS[A.x.id],top=aucLead(),me=A.who.find(w=>w.me),o=A.over,W=o&&A.who[o.w],can=n=>!o&&!me.out&&S.gold>=A.top+n&&top!==me;if(A.sealed)return sealDraw(d,me,o,W);
  const h=top1()+`<main class="auc"><h1 class="f">Auction</h1><div class="lot"><div class="lp">${thumb(A.x.id,150)}</div><h2>${d.n}</h2><span>${RAR[d.r]} ${d.k.join(', ')}</span>${describe(A.x.id,A.x.lv).map(t=>`<p>${t}</p>`).join('')}</div>
  <div class="bidders">${A.who.map(w=>`<div class="bd1${w===top?' lead':''}${w.out?' off':''}"><i>${heroSvg(w.h,w.v)}</i><b>${w.me?'You':esc(w.n)}</b><span class="f">${w.bid||(w.out?'out':'')}</span></div>`).join('')}</div>
  <p class="f say">${o?W?W.me?`Yours for ${o.v} gold`:`${esc(W.n)} takes it for ${o.v} gold`:'Nobody wanted it':top?top===me?`You lead with ${A.top} gold`:`${esc(top.n)} offers ${A.top} gold`:'Who starts?'}${o?'':` <small>${A.left===undefined?9:A.left}</small>`}</p>
  <div class="row3">${[1,2,4].map(n=>`<button class="btn" data-a="bid" data-k="${n}" ${can(n)?'':'disabled'}>Offer ${A.top+n}</button>`).join('')}</div>${tricky('cas')&&!S.live&&!A.bluff&&!o&&!me.out&&S.gold>=A.top+1?`<button class="btn s" data-a="bluff" data-tip="Casimir's trick: a fake big bid. Half the time the others give up; if not, it costs 1 gold.">Bluff</button>`:''}<button class="btn w" data-a="aout" ${o||me.out||top===me?'disabled':''}>Not for me</button></main>`;
  redraw(app,h,'.auc')}
+function sealDraw(d,me,o,W){const rev=A.rev,t=rev?Date.now()-rev:0,shown=w=>rev&&t>=A.who.indexOf(w)*650;
+ const h=top1()+`<main class="auc sealed"><h1 class="f">Sealed auction</h1><div class="lot"><div class="lp">${thumb(A.x.id,150)}</div><h2>${d.n}</h2><span>${RAR[d.r]} ${d.k.join(', ')}</span>${describe(A.x.id,A.x.lv).map(t=>`<p>${t}</p>`).join('')}</div>
+ <p class="sexp">Everybody writes <b>one secret offer</b>. Then the envelopes open: the highest wins and pays <b>1 more than the next offer</b>. Offer what it is truly worth to you.</p>
+ <div class="bidders">${A.who.map(w=>`<div class="bd1 env${shown(w)?' open':''}${o&&W===w?' lead':''}"><i>${heroSvg(w.h,w.v)}</i><b>${w.me?'You':esc(w.n)}</b><span class="f">${shown(w)?(w.bid||'no offer'):(w.me&&A.seal?'sealed '+A.my:(PICS.has('ic_letter')?picIcon('ic_letter'):'✉'))}</span></div>`).join('')}</div>
+ <p class="f say">${o?W?W.me?`Yours for ${o.v} gold`:`${esc(W.n)} takes it for ${o.v} gold`:'Nobody offered':rev?'The envelopes open…':A.seal?'Your offer is sealed. Waiting for the others…':`Your offer: <b>${A.my}</b> of ${S.gold} gold`}${o||rev?'':` <small>${A.left===undefined?20:A.left}</small>`}</p>
+ ${o||rev||A.seal?'':`<div class="row3 sv5">${[-5,-1,1,5].map(k=>`<button class="btn s w" data-a="sealv" data-k="${k}" ${(k<0?A.my+k<1:A.my+k>S.gold)?'disabled':''}>${k>0?'+':''}${k}</button>`).join('')}</div><button class="btn" data-a="seal" ${S.gold<1?'disabled':''}>Seal my offer: ${A.my}</button>`}
+ <button class="btn w" data-a="aout" ${o||rev||A.seal?'disabled':''}>Not for me</button></main>`;redraw(app,h,'.auc')}
 const top1=()=>`<header class="top f"><span>Round ${S.round}</span><span class="sp"></span><span class="gold">${IC.coin} <span id="gold">${S.gold}</span></span></header>`;
 
 // ---- things that travel between players: gifts and stolen goods. Every letter has a number and is opened only once ----
@@ -2650,7 +2786,7 @@ function giveTo(i,o){if(isPouch(o.id)){draw();return}const s=L.G.seats[i];lose(o
 Object.assign(ACT,{
  day(){const d=today();sheet(`<h2>${d.n}</h2><p>${d.t}</p><p>It counts for everybody, in this round only.</p><button class="btn" data-a="close">Back to packing</button>`)},
  bid(b){const me=A&&A.who.find(w=>w.me),v=A.top+ +b.dataset.k;if(!me||A.over||v>S.gold)return;me.bid=v;SFX.buy();if(S.live)pub({au:[A.r,v,0]});aucTick()},
- bluff(){if(!A||A.bluff||A.over||S.live||!tricky('cas')||S.gold<A.top+1)return;A.bluff=1;const me=A.who.find(w=>w.me);if(Math.random()<.5){A.who.forEach(w=>{if(w.bot&&w!==me)w.out=true});me.bid=Math.max(me.bid,A.top+1);A.top=me.bid;A.last=Date.now()-6000;SFX.win&&SFX.win();note('Casimir grins. The others look at their cards and walk away.')}else{S.gold=Math.max(0,S.gold-1);SFX.no&&SFX.no();note('They saw through it. Casimir pays 1 gold for the show.')}aucTick()},aout(){const me=A.who.find(w=>w.me);me.out=true;SFX.put();if(S.live)pub({au:[A.r,me.bid,1]});
+ sealv(b){if(!A||!A.sealed||A.seal||A.rev)return;A.my=Math.max(1,Math.min(S.gold,(A.my||1)+ +b.dataset.k));SFX.soft&&SFX.soft();aucDraw()},seal(){if(!A||!A.sealed||A.seal||A.rev||S.gold<1)return;A.my=Math.max(1,Math.min(S.gold,A.my||1));A.seal=1;SFX.buy();aucTick()},bluff(){if(!A||A.bluff||A.over||S.live||!tricky('cas')||S.gold<A.top+1)return;A.bluff=1;const me=A.who.find(w=>w.me);if(Math.random()<.5){A.who.forEach(w=>{if(w.bot&&w!==me)w.out=true});me.bid=Math.max(me.bid,A.top+1);A.top=me.bid;A.last=Date.now()-6000;SFX.win&&SFX.win();note('Casimir grins. The others look at their cards and walk away.')}else{S.gold=Math.max(0,S.gold-1);SFX.no&&SFX.no();note('They saw through it. Casimir pays 1 gold for the show.')}aucTick()},aout(){if(A&&A.sealed){if(A.rev||A.seal)return;A.who.find(w=>w.me).out=true;A.seal=0;sealOpen();sealEnd();return} /* #159: Not for me skips the envelopes too */const me=A.who.find(w=>w.me);me.out=true;SFX.put();if(S.live)pub({au:[A.r,me.bid,1]});
  // #159 (11 Dec): out of it alone, nobody needs to watch the bots bid: they settle it at once, the highest limit wins at one more than the next one
  if(!S.live){const bots=A.who.map((w,i)=>({w,i})).filter(x=>x.w.bot&&!x.w.out).sort((x,y)=>y.w.lim-x.w.lim);if(bots.length){const b=bots[0],sec=bots[1]?Math.min(bots[1].w.lim,Math.max(A.top,bots[1].w.lim)):A.top,v=Math.max(A.top+1,Math.min(b.w.lim,sec+1));if(bots[1])bots[1].w.bid=Math.max(bots[1].w.bid,Math.min(bots[1].w.lim,v-1)); /* #192: the runner-up shows how far it went */b.w.bid=v;return aucEnd(b.i,v)}}
  aucTick()},
@@ -2699,7 +2835,7 @@ const PAWNDAYS=3,pawnPrice=o=>Math.max(1,Math.round(ITEMS[o.id].c*(o.lv>1?LV[o.l
 function pawn(u){const o=find(u);if(!o||isPouch(o.id)||S.rats)return;keep();lose(o);S.pawn=[...(S.pawn||[]),{o:bare(o),v:pawnPrice(o),until:S.round+PAWNDAYS}];S.gold+=pawnPrice(o);sel=null;note(`${ITEMS[o.id].n} is pawned for ${pawnPrice(o)} gold. Back for ${pawnPrice(o)+2} until round ${S.round+PAWNDAYS}.`);SFX.sell();draw()}
 // at the start of a round: whatever was not fetched in time belongs to the pawnbroker now
 function pawnDay(){if(!S.pawn||!S.pawn.length)return;const gone=S.pawn.filter(p=>p.until<S.round);S.pawn=S.pawn.filter(p=>p.until>=S.round);if(gone.length)note(`The pawnbroker keeps ${gone.map(p=>ITEMS[p.o.id].n).join(' and ')}.`)}
-function pawnSheet(){const l=S.pawn||[];sheet(`<h2>The pawnshop</h2><p>Pawn a thing from its sheet: you get its full price now. Fetch it back for 2 gold more within ${PAWNDAYS} rounds, or the pawnbroker keeps it.</p>${l.length?l.map((p,k)=>`<div class="tr"><i>${pic(p.o.id,42)}</i><div><b>${esc(ITEMS[p.o.id].n)}</b><p>Back for ${pawnBack(p)} gold, until round ${p.until}.</p></div><button class="btn s" data-a="unpawn" data-k="${k}" ${S.gold<pawnBack(p)||S.bench.length>=BENCH?'disabled':''}>${pawnBack(p)} ${IC.coin}</button></div>`).join(''):'<p class="note">Nothing on the shelf.</p>'}<button class="btn" data-a="close">Back to packing</button>`)}
+function pawnSheet(){const l=S.pawn||[];sheet(`<h2>The pawnshop</h2>${howStrip('pawn')}<p>Pawn a thing from its sheet: you get its full price now. Fetch it back for 2 gold more within ${PAWNDAYS} rounds, or the pawnbroker keeps it.</p>${l.length?l.map((p,k)=>`<div class="tr"><i>${pic(p.o.id,42)}</i><div><b>${esc(ITEMS[p.o.id].n)}</b><p>Back for ${pawnBack(p)} gold, until round ${p.until}.</p></div><button class="btn s" data-a="unpawn" data-k="${k}" ${S.gold<pawnBack(p)||S.bench.length>=BENCH?'disabled':''}>${pawnBack(p)} ${IC.coin}</button></div>`).join(''):'<p class="note">Nothing on the shelf.</p>'}<button class="btn" data-a="close">Back to packing</button>`)}
 Object.assign(ACT,{pawn(){if(sel&&sel.u)pawn(sel.u)},pawnshop(){pawnSheet()},
  unpawn(b){const l=S.pawn||[],p=l[+b.dataset.k];if(!p||S.gold<pawnBack(p)||S.bench.length>=BENCH)return;S.gold-=pawnBack(p);S.pawn=l.filter(x=>x!==p);inPocket({...p.o,u:UID++});SFX.buy();pawnSheet();draw()}});
 
@@ -3927,7 +4063,7 @@ Object.assign(ACT,{
 });
 
 // ===== THE SAME GAME FOR EVERYBODY: the page looks whether there is a newer version, and two versions do not sit at one table =====
-const BUILD='0.25-f2dd3e';let newest='';
+const BUILD='0.26-242c26';let newest='';
 async function askNewest(){if(!web||location.protocol==='file:')return;try{const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^[\d.]+-[0-9a-f]{6}$/.test(t)&&t!==BUILD){newest=t;freshBar()}}catch(_){}}
 // on the first screen it simply loads, in a game it asks
 function freshBar(){if(!newest)return;const s=document.body.dataset.s;if((s==='start'||!s)&&!dlg.open&&!invite){let was='';try{was=sessionStorage.getItem('kd-fresh');sessionStorage.setItem('kd-fresh',newest)}catch(_){}if(was!==newest)return loadNewest()}
@@ -3935,7 +4071,7 @@ function freshBar(){if(!newest)return;const s=document.body.dataset.s;if((s==='s
 const loadNewest=()=>{const u=new URL(location.href);u.searchParams.set('v',newest.split('-')[1]||'1');location.replace(u.href)};
 ACT.newver=()=>{if(S)try{S.live?liveSave():save()}catch(_){}loadNewest()};
 // the number of the version, in the corner of every screen
-const VERSION='0.25';{const e=document.createElement('div');e.id='ver';e.textContent=VERSION;document.body.append(e)}
+const VERSION='0.26';{const e=document.createElement('div');e.id='ver';e.textContent=VERSION;document.body.append(e)}
 setTimeout(askNewest,1500);setInterval(()=>document.hidden||askNewest(),120000);document.addEventListener('visibilitychange',()=>document.hidden||askNewest());
 
 // the installable app (#78): on the web page only, a little worker keeps pictures and sounds, so the game opens fast and without the net
