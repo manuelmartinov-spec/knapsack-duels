@@ -1,0 +1,33 @@
+# The Windows app (#132, 11 Dec): an Electron window that opens the newest game from GitHub Pages, so it never needs reinstalling.
+# Built when these files or the icon change, and put on the release "desktop-latest" as an installer and a portable exe.
+name: Windows app
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/desktop.yml', '.github/desktop/**', 'icon512.png']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build
+        shell: bash
+        run: |
+          cd .github/desktop
+          cp ../../icon512.png icon.png
+          npm install --no-audit --no-fund electron@33 electron-builder@25 --save-dev
+          npx electron-builder --win --publish never
+          ls dist
+      - name: Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete desktop-latest --yes --cleanup-tag || true
+          gh release create desktop-latest .github/desktop/dist/KnapsackDuels-Setup.exe .github/desktop/dist/KnapsackDuels-Portable.exe --title "Knapsack Duels for Windows" --notes "Double-click KnapsackDuels-Setup.exe to install, or run KnapsackDuels-Portable.exe without installing. The app opens the newest game from the web, remembers its window, and F11 switches full screen. Windows may warn that the app is unknown: click More info, then Run anyway."
