@@ -1,0 +1,49 @@
+# The Android app (11 Dec): the same web game wrapped with Capacitor, built on every push, and put on the release "app-latest".
+# The signing key stays in the Actions cache, so a new APK installs over the old one.
+name: Android app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: android
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: The same signing key every time
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: knapsack-debug-keystore-v1
+      - name: Wrap the game
+        run: |
+          mkdir -p "$RUNNER_TEMP/app/www"
+          rsync -a --exclude .git --exclude .github ./ "$RUNNER_TEMP/app/www/"
+          cd "$RUNNER_TEMP/app"
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npx cap init "Knapsack Duels" design.martinov.knapsackduels --web-dir www
+          npx cap add android
+          VER=$(cut -d- -f1 www/version.txt)
+          sed -i "s/versionName \"1.0\"/versionName \"$VER\"/; s/versionCode 1$/versionCode $GITHUB_RUN_NUMBER/" android/app/build.gradle
+          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do n=${d%%:*}; s=${d##*:}; for f in ic_launcher ic_launcher_round ic_launcher_foreground; do [ -f android/app/src/main/res/mipmap-$n/$f.png ] && convert www/icon512.png -resize ${s}x${s} android/app/src/main/res/mipmap-$n/$f.png || true; done; done
+          cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon -q
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/KnapsackDuels.apk"
+      - name: Put it on the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete app-latest -y --cleanup-tag || true
+          gh release create app-latest "$RUNNER_TEMP/KnapsackDuels.apk" --title "Knapsack Duels for Android" --notes "Install: open this page on the phone, tap KnapsackDuels.apk, allow installing from this source. Version $(cat version.txt)" --latest
