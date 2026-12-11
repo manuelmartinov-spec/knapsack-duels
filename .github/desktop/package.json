@@ -1,3 +1,3 @@
 {"name":"knapsack-duels","productName":"Knapsack Duels","version":"1.0.0","description":"Knapsack Duels for the computer","main":"main.js","author":"Martinov Design",
- "build":{"appId":"design.martinov.knapsackduels","productName":"Knapsack Duels","files":["main.js","offline.html","icon.png"],"win":{"target":[{"target":"nsis","arch":["x64"]},{"target":"portable","arch":["x64"]}],"icon":"icon.png"},
+ "build":{"appId":"design.martinov.knapsackduels","productName":"Knapsack Duels","files":["main.js","preload.js","offline.html","icon.png"],"win":{"target":[{"target":"nsis","arch":["x64"]},{"target":"portable","arch":["x64"]}],"icon":"icon.png"},
   "nsis":{"oneClick":true,"perMachine":false,"artifactName":"KnapsackDuels-Setup.exe","shortcutName":"Knapsack Duels"},"portable":{"artifactName":"KnapsackDuels-Portable.exe"}}}
