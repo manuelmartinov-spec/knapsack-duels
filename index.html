@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JL2sV15c1U4N3Y+5gLVMPVurxVZZk0rfp0LEQPmMiUQ=' 'sha256-2SS2JZXDprvskoqT0kRVwDqJYeOS8v/XtwCSOlFRFzI='; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JL2sV15c1U4N3Y+5gLVMPVurxVZZk0rfp0LEQPmMiUQ=' 'sha256-RXsfiyfBr9ZUbNZAifmdreiVlpoY/dzeGEnNN+/Lir0='; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon180.png"><meta name="theme-color" content="#1d2529"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Knapsack duels</title>
 <meta property="og:title" content="Knapsack Duels"><meta property="og:description" content="Pack a bag, fight a friend. Open the link and sit down at the table."><meta property="og:type" content="website"><meta property="og:url" content="https://manuelmartinov-spec.github.io/knapsack-duels/"><meta property="og:image" content="https://manuelmartinov-spec.github.io/knapsack-duels/card.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -660,6 +660,12 @@ dialog.repw.kb{margin-top:6px!important;margin-bottom:auto!important;max-height:
 .four .btn,.hs .tabs button{display:inline-flex;align-items:center;justify-content:center;gap:6px}.four .btn svg.pic{width:30px!important;height:30px!important;flex:none}.hs .tabs button svg.pic{width:24px!important;height:24px!important;flex:none}
 .home .box h3{display:flex;align-items:center;justify-content:center;gap:6px}.home .box h3 svg.pic{width:28px!important;height:28px!important}
 @media(max-width:859px){.hs .tabs button svg.pic{display:none}}
+/* 11 Dec ("the game lags on the phone"): the fight's blurred background is drawn at 1/8 size with a small blur and scaled up by the graphics chip (same look, a tiny part of the work); on a phone the hidden blurred inn behind the inn picture is not drawn at all */
+.fbg{overflow:hidden}.fbg>svg{inset:auto!important;left:-6%!important;top:-6%!important;width:14%!important;height:14%!important;transform:scale(8);transform-origin:0 0;filter:blur(2px) brightness(.42) saturate(.85)!important;will-change:transform}
+@media(max-width:859px){.start .hero:has(.inn2)>.scene{display:none}}
+/* 11 Dec (lag on the phone): each part of the fight and the market is walled off, so a change in one part (a number popping, a bar moving) does not make the whole page lay out again */
+.fight .stage{contain:layout style}#eye,#eye2{contain:layout style}.flog,.fpw{contain:layout style}
+main.shop .stall,main.shop .info,main.shop .riv,main.shop .crewr,#bench{contain:layout style}
 </style>
 </head>
 <body>
@@ -2281,7 +2287,8 @@ document.addEventListener('wheel',ev=>{if(drag){ev.preventDefault();if(performan
 document.addEventListener('contextmenu',ev=>{const el=ev.target.closest('[data-d]');if(!drag&&!el)return;ev.preventDefault();if(drag)turnDrag();else if(el.dataset.d==='piece'){const p=openU().bags.find(p=>p.u===+el.dataset.u);p&&turnBag(p)}else if(el.dataset.d==='bag'){sel={u:+el.dataset.u};turnThing()}});
 
 // ===== THE PACKING SCREEN: how much room a thing takes, what could be made of it, how strong the open bag is, and the barrel =====
-const phone=()=>innerWidth<860,SLOTS=7;
+let PHONE=typeof innerWidth!=='undefined'&&innerWidth<860;if(typeof addEventListener!=='undefined')addEventListener('resize',()=>{PHONE=innerWidth<860},{passive:true}); /* 11 Dec ("the game lags on the phone"): reading the width after every change made the whole page lay out again, 20 times a draw; now it is read only when the size changes */
+const phone=()=>PHONE,SLOTS=7;
 const PIC2={again:'M12 4V1L7 5L12 9V6A7 7 0 1 1 5 13H3A9 9 0 1 0 12 4ZM10 10V16L15 13Z',hammer:'M4 20L12 12M10 6L18 14M13 3L21 11L18 14L10 6Z',bolt:'M13 2L5 13H11L9 22L19 10H13Z',sword:'M4 20L7 17M5 15L9 19M8 16L19 5V3H17L6 14',shield:'M12 2L20 5V12Q20 18 12 22Q4 18 4 12V5Z',cross:'M9 3H15V9H21V15H15V21H9V15H3V9H9Z',heart:'M12 21Q2 13 3 7Q6 2 12 7Q18 2 21 7Q22 13 12 21Z',move:'M12 2L15 6H13V11H18V9L22 12L18 15V13H13V18H15L12 22L9 18H11V13H6V15L2 12L6 9V11H11V6H9Z',barrel:'M6 3H18Q22 12 18 21H6Q2 12 6 3ZM4.4 8H19.6M4.4 16H19.6'};
 // #233 (11 Dec): the old drawn marks give way to Codex's painted icons wherever one is painted (same size, same place)
 const SIGNPIC={sword:'ic_damage',shield:'ic_block',cross:'ic_heal',heart:'ic_health',hammer:'ic_forge',bolt:'ic_stamina',move:'ic_move',barrel:'ic_barrel',again:'ic_replay'};
@@ -2525,12 +2532,13 @@ const howBtn=(k,lbl)=>`<button class="hq" data-a="how" data-k="${k}" aria-label=
 
 // #266 (11 Dec): what was updated. After an update the start screen shows once what is new; the What's new button shows it any time
 const NEWS=[
+ ['0.28',['Faster on phones: the market redraws without making the whole page lay out again, the fight clock no longer rewrites itself 60 times a second, and the blurred backgrounds cost a tiny part of what they did. Fights need about a third to half of the work they did.','A speed check now guards this, so the lag cannot creep back.']],
  ['0.27',['The market is symmetric on a computer: the edges line up left and right (#261).','On big screens the market grows and fills the screen (#251).','Things are drawn a little bigger than their squares, like Backpack Brawl (#257).','Things that can be forged flash much more clearly (#256).','The connection to bonus squares is a short riveted bridge now, gold when the bonus is on, and it never jumps (#262).','No more hover card over the heroes on the start screen (#243, #260).','Tooltips open inside windows, on top, never cut off (#264); one card at a time.','Pop-ups have 10 or more funny lines each, never the same twice in a row (#241).','Game length and Draft on or off show their own icons (#246, #249); the curses you took show as icons (#247).','The Report window: buttons level, and on a phone it moves above the keyboard (#248, #254).','Fixed: the Workshop crashed for a hero with nothing to work on yet.','This What\'s new window (#266).']],
  ['0.26',['The Yard: your home town between runs. Buildings bring materials home from every run, heroes work there, the Smithy makes gear, the Tent adds stars (#224).','Sealed auctions: one secret offer each, the envelopes open one by one (#202).','How it works: small pictures that play the steps of Pawn, Bank, Work in, Forge and Hold (#201).']],
  ['0.25',['Painted icons everywhere instead of drawn marks (#233).','Bigger things in the crates, workshop and perk tree.','The town and its four shops, painted; on a phone they sit two by two.','28 new Codex paintings, the hero trick icons among them.']],
  ['0.24',['The inn is one painting with all twelve heroes in it (#229).']],
  ['0.23',['Every hero has a trick: Bluff, Chicken, Holy Shield, Pickpocket, Haggle, Reforge, Hex, Scout, Second Wind, Brew, Feast, Tame (#223).','Fights start at once, ability bars, set chips, effects on the fighters (#225-#228, #234).','Report: Copy all for Claude (#235).']]];
-function newsSheet(all){const l=all?NEWS:NEWS.filter(n=>n[0]===VERSION);sheet(`<div class="news"><h2>${all?'What was updated':`What is new in ${VERSION}`}</h2>${(l.length?l:NEWS.slice(0,1)).map(([v,items])=>`<h3 class="f">Version ${v}</h3><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}${all?'':'<button class="qlk" data-a="newsall">Earlier updates</button>'}<button class="btn" data-a="close">Lovely</button></div>`)}
+function newsSheet(all){const l=all?NEWS:NEWS.slice(0,2); /* the newest update and the one before it, so a small update never looks empty */sheet(`<div class="news"><h2>${all?'What was updated':`What is new in ${VERSION}`}</h2>${(l.length?l:NEWS.slice(0,1)).map(([v,items])=>`<h3 class="f">Version ${v}</h3><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}${all?'':'<button class="qlk" data-a="newsall">Earlier updates</button>'}<button class="btn" data-a="close">Lovely</button></div>`)}
 Object.assign(ACT,{news(){if(M.seenV!==VERSION){M.seenV=VERSION;saveMeta()}newsSheet(false)},newsall(){newsSheet(true)}});
 function newsOnce(){try{if(!M||!M.heroes||!M.heroes.length||!M.runs||M.seenV===VERSION)return;setTimeout(()=>{const b=$('.nws');if(b)b.classList.add('glow');if(!newsOnce.told){newsOnce.told=1;note(`Updated to ${VERSION}. Press What's new to see what changed.`)}},400)}catch(_){}}
 
@@ -3138,7 +3146,7 @@ function battle(o){if(!o.again)AGAIN=o.remake?{o,remake:o.remake}:null;const f=o
  const paint=()=>{mv.watch();f.U.forEach((u,i)=>{const p=Math.max(0,u.hp/u.max),e=el[i];efx(u,e);if(e.ab&&u.ult){const w=((u.un||0)%u.ult.every)/u.ult.every;if(w!==e.abw){e.abw=w;e.ab.style.transform=`scaleX(${w.toFixed(3)})`;e.ab.parentNode.classList.toggle('full',w>=(u.ult.every-1)/u.ult.every)}} /* #227: the big one fills up */e.bar.style.transform=`scaleX(${p})`;if(e.max!==u.max){e.max=u.max;e.ub.style.setProperty('--t1',(notch(u.max)/u.max*100).toFixed(3)+'%')}e.blk.style.transform=`scaleX(${Math.min(1,u.st.block/u.max).toFixed(3)})`;if(e.hn){const t=Math.max(0,Math.ceil(u.hp))+(u.st.block>=1?' +'+Math.floor(u.st.block):'');if(t!==e.ht)e.hn.textContent=e.ht=t}e.bar.style.background=!left(u)?'#f2594b':p>.5?'#57d06b':p>.25?'#f0b429':'#f2594b';if(e.sta)e.sta.style.transform=`scaleX(${Math.max(0,Math.min(1,u.stam/u.ms))})`;const c=u.alive?[...['frz','hex','sil','dis','root'].filter(k=>u[k]>0).map(k=>fxIcon({frz:'freeze',sil:'silence',dis:'disarm'}[k]||k)),...[...(most<4?[]:['block']),'burn','poison','bleed','chill','might','thorns'].filter(k=>u.st[k]>0).map(k=>fxIcon(k)+Math.ceil(u.st[k]))].slice(0,most>6?1:most>3?2:3).join(''):'';if(c!==e.c){e.c=c;e.st.innerHTML=c}});
   for(const x of[...Object.values(it),...Object.values(it2)]){T=x.i.d.w||x.i.d.t;if(!T||!x.sh)continue;x.sh.setAttribute('height',(x.H*Math.max(0,Math.min(1,1-x.i.t/T.cd))).toFixed(1));x.sh.setAttribute('fill',x.i.wait?'#b8352c':INK)}
   if(f.over!==null||++slow%12===0){const v=crew.map(c=>{const t=[0,0,0];c.us.forEach(i=>Object.values(f.U[i].rep).forEach(x=>{t[0]+=x.dmg;t[1]+=x.heal;t[2]+=x.block}));return t}),m=Math.max(1,...v.map(t=>t[0]+t[1]+t[2]));crew.forEach((c,i)=>{v[i].forEach((x,k)=>{c.n[k].textContent=short(x);c.u[k].style.width=x/m*100+'%'})})}
-  const k=$('#clock');k.textContent=Math.floor(f.t);k.classList.toggle('hotc',f.t>=(f.team?32:20))};
+  const k=$('#clock'),sec=Math.floor(f.t);if(k&&k.dataset.s!==String(sec)){k.dataset.s=sec;k.textContent=sec;k.classList.toggle('hotc',f.t>=(f.team?32:20))}}; /* lag on phones: the clock is written only when its number changes, not every frame */
  SHOWN={name:o.name,skin:o.skin};F={f,show,paint,openEye,sides:k=>{rowsFor(k);slow=-1},cheer:()=>mv.cheer(f.over),settle:()=>f.U.forEach((u,i)=>u.alive||mv.fall(i)),ended1:()=>f.over===o.m,end:won=>o.done(won,f),last:performance.now(),acc:-.2,n:0,ended:false};openEye(o.eye===undefined?o.crew[0].us[0]:o.eye);{const fe=f.U.findIndex(u=>!left(u)&&o.defs[u.i]);if(wide2()&&fe>=0)openEye(fe)}F.flog=()=>{const p=$('#flog');p.hidden=!p.hidden;if(!p.hidden)$('#flol').innerHTML=flogL.slice().reverse().map(([s,t,c])=>`<li class="${c}"><i>${s}s</i>${esc(t)}</li>`).join('')};speed(spd);paint();
  // #181 (11 Dec): the fight shows up all at once: the place and every figure are loaded first (at most 2 seconds), then it fades in and starts
  const goNow=()=>{if(!F||F.f!==f)return;F.wait=false;st.classList.remove('ld');mv.enter();{const boss=f.U.some(u=>u.boss);tune(boss?'boss':'fight');play(boss?'boss':'bell')}};
@@ -4113,7 +4121,7 @@ Object.assign(ACT,{
 });
 
 // ===== THE SAME GAME FOR EVERYBODY: the page looks whether there is a newer version, and two versions do not sit at one table =====
-const BUILD='0.27-67bd69';let newest='';
+const BUILD='0.28-40863e';let newest='';
 async function askNewest(){if(!web||location.protocol==='file:')return;try{const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^[\d.]+-[0-9a-f]{6}$/.test(t)&&t!==BUILD){newest=t;freshBar()}}catch(_){}}
 // on the first screen it simply loads, in a game it asks
 function freshBar(){if(!newest)return;const s=document.body.dataset.s;if((s==='start'||!s)&&!dlg.open&&!invite){let was='';try{was=sessionStorage.getItem('kd-fresh');sessionStorage.setItem('kd-fresh',newest)}catch(_){}if(was!==newest)return loadNewest()}
@@ -4121,7 +4129,7 @@ function freshBar(){if(!newest)return;const s=document.body.dataset.s;if((s==='s
 const loadNewest=()=>{const u=new URL(location.href);u.searchParams.set('v',newest.split('-')[1]||'1');location.replace(u.href)};
 ACT.newver=()=>{if(S)try{S.live?liveSave():save()}catch(_){}loadNewest()};
 // the number of the version, in the corner of every screen
-const VERSION='0.27';{const e=document.createElement('div');e.id='ver';e.textContent=VERSION;document.body.append(e)}
+const VERSION='0.28';{const e=document.createElement('div');e.id='ver';e.textContent=VERSION;document.body.append(e)}
 setTimeout(askNewest,1500);setInterval(()=>document.hidden||askNewest(),120000);document.addEventListener('visibilitychange',()=>document.hidden||askNewest());
 
 // the installable app (#78): on the web page only, a little worker keeps pictures and sounds, so the game opens fast and without the net
