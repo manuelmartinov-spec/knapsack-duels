@@ -24,6 +24,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: The same signing key every time
         uses: actions/cache@v4
         with:
@@ -43,6 +46,7 @@ jobs:
            "server":{"url":"https://manuelmartinov-spec.github.io/knapsack-duels/","errorPath":"offline.html"},
            "android":{"backgroundColor":"#1b2026","adjustMarginsForEdgeToEdge":"force"}}
           JSON
+          rm -f capacitor.config.ts   # cap init writes one, and it would win over the json
           cat > www/offline.html <<'HTML'
           <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
           <title>Knapsack Duels</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1b2026;color:#f3e6c8;font:18px Georgia,serif;text-align:center}
@@ -51,9 +55,10 @@ jobs:
           <button onclick="location.href='https://manuelmartinov-spec.github.io/knapsack-duels/'">Try again</button></div></body></html>
           HTML
           npx cap add android
+          grep -q knapsack-duels android/app/src/main/assets/capacitor.config.json   # the app must open the web game
           VER=$(cut -d- -f1 www/version.txt)
           sed -i "s/versionName \"1.0\"/versionName \"$VER\"/; s/versionCode 1$/versionCode $GITHUB_RUN_NUMBER/" android/app/build.gradle
-          python3 -m pip install --quiet --user --break-system-packages pillow && python3 -I "$GITHUB_WORKSPACE/.github/app/appart.py"
+          python -m pip install --quiet pillow && python "$GITHUB_WORKSPACE/.github/app/appart.py"
           cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon -q
           cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/KnapsackDuels.apk"
       - name: Put it on the release
