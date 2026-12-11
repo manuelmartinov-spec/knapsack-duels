@@ -8,7 +8,7 @@ function open(){const s=load(),w=new BrowserWindow({...s,minWidth:360,minHeight:
  const save=()=>{try{const b=w.getNormalBounds();fs.writeFileSync(KEEP,JSON.stringify({...b,max:w.isMaximized(),full:w.isFullScreen()}))}catch(_){}};
  w.on('close',save);w.on('resized',save);w.on('moved',save);
  w.webContents.on('before-input-event',(e,i)=>{if(i.type==='keyDown'&&i.key==='F11'){w.setFullScreen(!w.isFullScreen());e.preventDefault()}});
- w.webContents.setWindowOpenHandler(({url})=>{if(!url.startsWith(URL))shell.openExternal(url);return{action:'deny'}});
+ w.webContents.setWindowOpenHandler(({url})=>{if(url.startsWith(URL))return{action:'allow'};shell.openExternal(url);return{action:'deny'}}); // the phone view opens in its own window
  w.webContents.on('did-fail-load',()=>w.loadFile(path.join(__dirname,'offline.html')));
  w.loadURL(URL)}
 Menu.setApplicationMenu(null);app.whenReady().then(open);app.on('window-all-closed',()=>app.quit());
