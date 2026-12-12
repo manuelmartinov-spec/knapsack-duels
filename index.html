@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gBqQVLyhNGP9JnIQxNnzxF/ckQbjMf5JeGm5+/e5Ws0=' 'sha256-xoslAjZLoVegw2ycbD+eaXiiFwLX3yhi4bO4VtqmVwk='; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gBqQVLyhNGP9JnIQxNnzxF/ckQbjMf5JeGm5+/e5Ws0=' 'sha256-ABdUnpaG0wHyX9GXpYArTuM6oQb+nQdnMKZJU1PEnrs='; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon180.png"><meta name="theme-color" content="#1d2529"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Knapsack duels</title>
 <meta property="og:title" content="Knapsack Duels"><meta property="og:description" content="Pack a bag, fight a friend. Open the link and sit down at the table."><meta property="og:type" content="website"><meta property="og:url" content="https://manuelmartinov-spec.github.io/knapsack-duels/"><meta property="og:image" content="https://manuelmartinov-spec.github.io/knapsack-duels/card.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -750,6 +750,12 @@ main.shop .stall,main.shop .info,main.shop .riv,main.shop .crewr,#bench{contain:
 /* #126 the book on Codex's paper and desk */
 .bookin .pg .bkp{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}.bookin .pg .bkp>.scene{width:100%;height:100%}.bookin .pg .leaf{position:relative;z-index:1}
 .bookin:has(.bkp){background:#3b2a1d}.bookin.two3:has(.bkp) .pg1{border-right:2px solid rgba(80,55,30,.45)}
+
+/* #73 #74 the bar of the tournament and the raid */
+.mbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(30,22,16,.75);color:#fff4d6;border-radius:10px;padding:6px 12px;margin:0 0 6px}.mbar span{display:flex;gap:4px;margin-left:auto}
+.cupb span i{font-style:normal;font-size:12px;padding:1px 7px;border-radius:8px;background:rgba(255,255,255,.12)}.cupb span i.won{background:#4f8a3c}.cupb span i.now{background:#c9902f}
+.raidb .rph{color:#ffb38a;font-weight:700}.raidb .rhp{flex:1;min-width:120px;height:10px;border-radius:5px;background:rgba(255,255,255,.15);overflow:hidden}.raidb .rhp u{display:block;height:100%;background:linear-gradient(90deg,#b83a2c,#e8743c)}
+.mline{font-weight:700;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1950,7 +1956,7 @@ const held=()=>S.units.flatMap(u=>u.items),capNow=()=>S.rats?1:(S.live?capFor(L.
 function adopt(s){S=bind(s);UID=Math.max(0,...held().map(o=>o.u),...S.bench.map(o=>o.u),...S.units.flatMap(u=>[...(u.air||[]),...(u.bags||[])]).map(o=>o.u))+1;S.units.forEach(u=>{u.air=u.air||[];u.bags=u.bags||bagsFrom(u.bag,()=>UID++);settle(u)})}
 function newRun(hero,o={}){ // a fresh bag, plus whatever you bring from home
  const mods=o.plain?{}:o.rats?ratMods():modsOf(buildWord({...M,hero})),ks=o.plain||o.rats?[]:M.bring.slice(),u=newUnit(hero);if(o.row!==undefined)u.row=o.row;
- S=bind({v:2,hero,units:[u],cur:0,round:1,wins:0,hearts:lenOf(o.len).h,len:o.len||0,gold:GOLD[0]+(mods.first||0)+(mods.gold||0)+(o.live||o.rats||o.plain?0:rnGold()),rnl:o.live||o.rats||o.plain?0:rnLuck(), /* #273 renown */bench:[],shop:[],rolls:0,souls:0,pl:o.plain?null:{o:o.rats?[]:opened(M,hero),c:M.take.slice()},...(o.rats?{rats:1,night:1,hearts:CHEESES}:{}),hard:o.hard||0,mine:o.live||o.rats||o.plain?0:mineStart(), /* #272 the Yard's mine gives a head start, alone only (fair at tables) */phase:'shop',seed:Math.floor(Math.random()*1e9),last:[],mods,ks,trail:o.live?Math.max(1,Math.min(TRAILS,(L&&L.G&&L.G.tr)||1)):M.trail /* #133 with friends: the lowest stage at the table */,live:o.live||0,week:o.week||0,own:o.plain?0:1,gems:[],cut:[],vote:0,camp:0,asked:'',au:0,got:[],mail:[],beat:[0,0,0,0,0,0,0,0],lost:{}});if(o.seed!==undefined)S.seed=o.seed;
+ S=bind({v:2,hero,units:[u],cur:0,round:1,wins:0,hearts:lenOf(o.len).h,len:o.len||0,gold:GOLD[0]+(mods.first||0)+(mods.gold||0)+(o.live||o.rats||o.plain?0:rnGold()),rnl:o.live||o.rats||o.plain?0:rnLuck(), /* #273 renown */bench:[],shop:[],rolls:0,souls:0,pl:o.plain?null:{o:o.rats?[]:opened(M,hero),c:M.take.slice()},...(o.rats?{rats:1,night:1,hearts:CHEESES}:{}),hard:o.hard||0,mine:o.live||o.rats||o.plain?0:mineStart(), /* #272 the Yard's mine gives a head start, alone only (fair at tables) */phase:'shop',seed:Math.floor(Math.random()*1e9),last:[],mods,ks,cup:o.cup||null,raid:o.raid||null, /* #73 #74 */trail:o.live?Math.max(1,Math.min(TRAILS,(L&&L.G&&L.G.tr)||1)):M.trail /* #133 with friends: the lowest stage at the table */,live:o.live||0,week:o.week||0,own:o.plain?0:1,gems:[],cut:[],vote:0,camp:0,asked:'',au:0,got:[],mail:[],beat:[0,0,0,0,0,0,0,0],lost:{}});if(o.seed!==undefined)S.seed=o.seed;
  if(mods.room){const p=placePouch(S.bag,'pocket');S.bags.push({u:UID++,id:'pocket',cells:shape('pocket',p.rot).cells.map(a=>[...a]),x:p.x,y:p.y});settle(u)}
  const put=(id,lv)=>{const n=marked({u:UID++,id,lv,rot:0}),p=placeBest(S.bag,S.items,n);p?S.items.push(p):S.bench.unshift(n)};
  HEROES[hero].start.forEach(id=>put(id,1));ks.forEach(id=>{const t=M.trunk.find(t=>t.id===id);t&&put(id,bondLv(t.b))});
@@ -1963,7 +1969,7 @@ const CURSES=[['poor','Poor town','Every round brings 30% less gold.','ic_coins'
  cursePic=k=>{const c=CURSES.find(q=>q[0]===k);return picIcon(PICS.has('curse_'+k)?'curse_'+k:c[3])};
 let curseBack=false;
 function curseSheet(){const c=M.curse||{},n=CURSES.filter(([k])=>c[k]).length,bt=M.cbeat||{};sheet(`<div class="curses"><h2>Curses</h2><p>Make your solo duels harder on purpose. Every curse you take pays <b>25% more souls</b> at the end of the run. Win a run with a curse and it counts as beaten.</p><div class="cg">${CURSES.map(([k,t,d])=>`<button class="cc${c[k]?' on':''}" data-a="curse" data-k="${k}" aria-pressed="${!!c[k]}"><i>${cursePic(k)}</i><span><b>${t}</b><small>${d}</small>${bt[k]?`<em>${picIcon('ic_lead')} beaten on trail ${bt[k]}</em>`:''}</span><u>${c[k]?'Taken':'Take'}</u></button>`).join('')}</div><p class="note">${n?`${n} ${n===1?'curse':'curses'}: ${100+25*n}% souls. ${Object.keys(bt).length} of ${CURSES.length} beaten.`:`No curses: the usual souls. ${Object.keys(bt).length} of ${CURSES.length} beaten.`}</p><button class="btn" data-a="cdone">Done</button></div>`,'cwide')}
-function nextRival(){let r,n=0;const N=S.nemesis;
+function nextRival(){if(S.cup&&S.cup.m<3){S.rival=cupRival();return}if(S.raid){S.rival=raidRival();return} /* #73 #74 */let r,n=0;const N=S.nemesis;
  // #66: the one who beat you twice comes back every third round, stronger, with a title
  const last=S.hearts===1&&!S.rats; // #95 fair rivals: on the last heart no nemesis and a slightly weaker rival
  if(N&&!N.gone&&S.round%3===0&&!last){do r=makeRival(S.round,S.seed+S.round*7919+n++*13,S.trail);while(r.hero!==N.hero&&n<40);if(r.hero===N.hero){r.name=N.name+' '+N.title;r.nem=1;r.mods={...r.mods,hp:(r.mods.hp||0)+.3,dp:(r.mods.dp||0)+.15};S.rival=r;S.last=[r.name,...S.last].slice(0,3);return}n=0}
@@ -2017,7 +2023,7 @@ function shopScreen(){hands.pick=0;hands.undo=[];
  tune('market'); S.phase='shop';document.body.dataset.s='shop';
  const R=S.rival,fog=today()&&today().fog;document.body.classList.toggle('rats',!!S.rats);
  app.innerHTML=top()+`<main class="shop">
- ${S.rats&&!S.live?ratRow():!S.live?`<div class="riv"><i>${faceSvg(R.hero,R.name.length%3)}</i><div><b>${R.name}</b><br>${fog?'hidden in the fog':bandOf(R)}</div>${fog?'':'<button class="btn s w" data-a="scout">Look</button>'}<button class="btn s r" data-a="fight">Fight</button></div>`:L.local?`<div class="riv">${ahead()}<button class="btn s r" data-a="ready">Fight</button></div>`:'<div class="seats" id="seats"></div>'}
+ ${S.cup||S.raid?modeBar():''}${S.rats&&!S.live?ratRow():!S.live?`<div class="riv"><i>${faceSvg(R.hero,R.name.length%3)}</i><div><b>${R.name}</b><br>${fog?'hidden in the fog':bandOf(R)}</div>${fog?'':'<button class="btn s w" data-a="scout">Look</button>'}<button class="btn s r" data-a="fight">Fight</button></div>`:L.local?`<div class="riv">${ahead()}<button class="btn s r" data-a="ready">Fight</button></div>`:'<div class="seats" id="seats"></div>'}
  <div class="stall" id="stall"><div class="mkt">${evBar()}<span class="sp"></span>${phone()?`<button class="day zm" data-a="zoom" data-k="stall" aria-label="${VIEW==='stall'?'Market as before':'Bigger market'}">${VIEW==='stall'?IC.less:IC.more}</button>`:''}<button class="ibt" data-a="barrel" aria-label="Barrel" data-tip="Barrel: put up to 3 things in it, they wait for you in the next round.">${pIc('ic_barrel',sign('barrel'))}</button><span id="pwn" style="display:contents"></span>${S.draft||S.rats||S.live||!xslotCost()?'':`<button class="xsl2" data-a="buyslot" aria-label="One more place on the stall for ${xslotCost()} gold">+<span class="xt"> place</span> ${xslotCost()}${IC.coin}</button>`}${S.round>1&&!S.rats?`<button class="ibt gemb" data-a="gems" aria-label="Gems" data-tip="Gems: set a gem into a thing for a lasting bonus, or melt gems down.">${PICS.has('ic_gems')?pIc('ic_gems',''):PICS.has('ic_gem')?pIc('ic_gem',''):`<u>${gemSvg('garnet',2)}</u>Gems`}</button>`:''}</div><div class="slots" id="slots"></div></div>
  <div class="left"><div class="crewr"><div class="units" id="units"></div><div class="tool" id="tool"></div></div><div class="pack"><div id="bagbox"></div></div><div class="meter" id="meter"></div>
  <div class="low"><div class="bench" id="bench"></div><div class="go" id="go"></div></div></div>
@@ -2190,12 +2196,13 @@ function advice(me,foe,f){const R=addUp(foe),P=R.poison?R.poison.dmg:0,all=Objec
  return'Look at the next rival before you spend your gold, and pack against it.'}
 function finish(won,f){const me=f.U.filter(u=>!u.side),foe=f.U.filter(u=>u.side);
  sendFight({m:S.draft?'draft':'duel',r:S.round,h:me.map(x=>x.hero).join('+'),o:foe.map(x=>x.hero||x.mob).join('+'),w:won?1:0,t:Math.round(f.t),a:me.flatMap(x=>x.it.map(i=>i.o.id)).join(' '),b:foe.flatMap(x=>x.it.map(i=>i.o.id)).join(' '),d:S.trail});
- won?S.wins++:S.hearts--;const nem=S.rival.nem,got=harvest(f,0,me)*(won&&nem?3:1);if(won&&nem){S.souls+=got*2/3;S.nemesis.gone=1}
+ won?S.wins++:S.hearts--;const mline=S.cup?cupAfter(won):S.raid?raidAfter(won,f):'';const nem=S.rival.nem,got=harvest(f,0,me)*(won&&nem?3:1);if(won&&nem){S.souls+=got*2/3;S.nemesis.gone=1}
  let nm='';if(won&&nem)nm=`<p class="nem"><b>Your nemesis is beaten.</b> Three times the souls.</p>`;if(!won&&!nem&&!S.nemesis){const k=S.rival.name;S.lost=S.lost&&!Array.isArray(S.lost)?S.lost:{};S.lost[k]=(S.lost[k]||0)+1;if(S.lost[k]>=2){ /* Codex B21: kept by name, so it survives a reload */S.nemesis={name:k,hero:S.rival.hero,title:NEMT[S.round%NEMT.length]};nm=`<p class="nem"><b>${esc(k)} ${S.nemesis.title}</b> has beaten you twice and will be back, stronger. Beat them for three times the souls.</p>`}}let saved=false;if(!won&&S.mods.save){S.mods={...S.mods,save:S.mods.save-1};S.hearts++;saved=true}
- const end=S.wins>=lenOf(S.len).w||S.hearts<=0,name=S.rival.name;
+ const end=S.cup?cupEnd():S.raid?raidEnd():S.wins>=lenOf(S.len).w||S.hearts<=0,name=S.rival.name;
+ if(end&&(S.cup||S.raid)){const W=S.cup?cupWon():S.raid.hp<=0;runOver(S.cup?Math.min(WINS,S.cup.m*3):Math.min(WINS,Math.round((1-S.raid.hp)*WINS)),W,W?`<h2>${S.cup?'You won the tournament':'The raid is won'}</h2><p>${mline}</p>`:`<h2>${S.cup?'Out of the tournament':'The golem wins this time'}</h2><p>${mline}</p>`,{crowns:W?3:0});return} /* #73 #74 */
  if(end){const nc=S.curse?Object.keys(S.curse).filter(k=>S.curse[k]).length:0;if(won&&nc){M.cbeat=M.cbeat||{};Object.keys(S.curse).filter(k=>S.curse[k]).forEach(k=>M.cbeat[k]=Math.max(M.cbeat[k]||0,S.trail));saveMeta()}runOver(S.wins,won,won?`<h2>You won the run</h2><p>${lenOf(S.len).w} trophies in ${S.round} rounds on trail ${S.trail}, with ${S.hearts} ${S.hearts===1?'heart':'hearts'} left.</p>`:`<h2>The run is over</h2><p>You reached round ${S.round} with ${S.wins} of ${WINS} trophies.</p>`,{pay:1+.25*nc});return}
  const tip=won?'':advice(me,foe,f),crew=S.units.map((u,i)=>({n:HEROES[u.hero].n,h:u.hero,v:i,us:[i]})),rh=S.rival.units[0]&&S.rival.units[0].hero,earn=payday(),tw=afterWin(won);nextRival();stock();const merc=won?mercOffer(name,rh):'';save();
- sheet(`<div class="banr ${won?'win':'lose'}">${won?`<h2>You beat ${name}</h2><p>One trophy more: ${S.wins} of ${lenOf(S.len).w}.</p>`:`<h2>${name} beat you</h2><p>${saved?'The Phoenix Feather burns up and your heart is safe.':`You lose a heart: ${S.hearts} left.`}</p>`}</div><div class="rsl"><div class="rc1">${review(f,0,me,won)}${tip?`<p><b>Tip:</b> ${kw(tip)}</p>`:''}</div><div class="rc2">${report(addUp(me),crew.length>1?'What worked best':'What your bag did',me.flatMap(x=>x.it.map(i=>i.o.id)),repMax(me,foe))}${report(addUp(foe),'What theirs did',[],repMax(me,foe))}</div></div><p class="f earn" style="font-size:18px">${IC.coin} ${earn} gold for round ${S.round}${S.lastPay&&S.lastPay.it?` <span class="int">+${S.lastPay.it} interest</span>`:''}${S.lastPay&&S.lastPay.back?` <span class="int">+${S.lastPay.back} from the bank</span>`:''}${S.lastPay&&S.lastPay.mn?` <span class="int">+${S.lastPay.mn} from your mine</span>`:''} ${IC.soul} ${got} souls</p>${tw}${nm}${merc}<button class="btn" data-a="next">Back to the market</button>${againBtn()}`,'result');goldUp()}
+ sheet(`<div class="banr ${won?'win':'lose'}">${won?`<h2>You beat ${name}</h2><p>One trophy more: ${S.wins} of ${lenOf(S.len).w}.</p>`:`<h2>${name} beat you</h2><p>${saved?'The Phoenix Feather burns up and your heart is safe.':`You lose a heart: ${S.hearts} left.`}</p>`}</div><div class="rsl"><div class="rc1">${review(f,0,me,won)}${tip?`<p><b>Tip:</b> ${kw(tip)}</p>`:''}</div><div class="rc2">${report(addUp(me),crew.length>1?'What worked best':'What your bag did',me.flatMap(x=>x.it.map(i=>i.o.id)),repMax(me,foe))}${report(addUp(foe),'What theirs did',[],repMax(me,foe))}</div></div><p class="f earn" style="font-size:18px">${IC.coin} ${earn} gold for round ${S.round}${S.lastPay&&S.lastPay.it?` <span class="int">+${S.lastPay.it} interest</span>`:''}${S.lastPay&&S.lastPay.back?` <span class="int">+${S.lastPay.back} from the bank</span>`:''}${S.lastPay&&S.lastPay.mn?` <span class="int">+${S.lastPay.mn} from your mine</span>`:''} ${IC.soul} ${got} souls</p>${mline?`<p class="mline">${mline}</p>`:''}${tw}${nm}${merc}<button class="btn" data-a="next">Back to the market</button>${againBtn()}`,'result');goldUp()}
 // #156 (11 Dec): after the fight the top bar shows the new gold at once, counting up, and the hearts and trophies as they are now
 function goldUp(){const h=$('header.top'),g0=$('#gold');if(!h||!g0||!S)return;const from=+g0.textContent||0;h.outerHTML=top();const g=$('#gold');if(!g)return;const to=S.gold;g.textContent=from;if(from===to)return;const t0=performance.now(),d=quiet?1:950;
  const step=n=>{const k=Math.min(1,(n-t0)/d);if(g.isConnected)g.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);const b=g.closest('.gold');if(b&&!quiet){b.animate([{transform:'scale(1)'},{transform:'scale(1.22)',filter:'brightness(1.35)'},{transform:'scale(1)'}],{duration:800,delay:150});const p=document.createElement('b');p.className='gup';p.textContent=(to>from?'+':'')+(to-from);b.append(p);p.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(26px)',opacity:0}],{duration:1400,easing:'ease-out'}).onfinish=()=>p.remove()}}
@@ -2667,6 +2674,7 @@ const howBtn=(k,lbl)=>`<button class="hq" data-a="how" data-k="${k}" aria-label=
 
 // #266 (11 Dec): what was updated. After an update the start screen shows once what is new; the What's new button shows it any time
 const NEWS=[
+ ['0.35',['Two new ways to play alone. The tournament of eight: quarter-final, semi-final and final, best of three fights against each rival, the market between fights. Win the cup for 3 crowns.','The raid: one giant boss, the Debt Golem. Its health carries over from fight to fight, it changes at two thirds and one third, and your hearts are the limit. Beat it for 3 crowns.','Walk stage on the trail map now really starts the run on that stage (after its scene).','In the story scenes the heroes stand on both sides, each on a side of their own.']],
  ['0.34',['The rat cellar pays: every 5th night reached for the first time gives souls, every 10th also 2 crowns, every 20th an artifact you do not have yet.','The book is written on Codex\'s own painted paper now.','12 more scenes of the story on the trail.','Odila and Casimir are a little stronger, so they win as often as the others now that their own things are in the market.']],
  ['0.33',['Renown: every run, won or lost, adds to your renown. Each level makes your market a little luckier, every 5th gives a gold more at the start of a run alone, every 10th 2 crowns. Press Renown on the start screen to see what comes next.','Gear from the Yard smithy gets a passive from Iron on, like Thick Skull, Spiked Mail or Echo Ring. It grows with the tier and the stars. The Enchanter\'s Tent draws it again for Blue Dust.','400 new things join the game, all painted by Codex: 200 for everybody, with two new families, tools and bones, and 40 of their own for each of Nix, Grum, Odila, Halda and Casimir. 246 new recipes to forge them.','Two new crates at home: the toolmaker\'s crate and the bone crate. Three tools in a bag make weapons faster, three bones give Thorns and Regrowth.','The Tool Belt and the Bone Bag join the bags with an effect.']],
  ['0.32',['Your own gold mine on every run, in the gold window: pay to dig deeper, and it pays one more gold every round from then on. Early digging pays back many times. The mine in your Yard gives it a head start when you play alone, and at the end of the run it sends Nuggets home.','The story begins: scenes wait on the trail map (a book on the stage). The heroes talk, fight and keep secrets. Not all of them are on your side.','The trail stages get the pictures of who waits there as Codex paints them.']],
@@ -2751,6 +2759,8 @@ function aloneSheet(){const c=M.curse||{},nc=CURSES.filter(([k])=>c[k]).length,L
   row=(ic,n,t,a,bt)=>`<div class="tr"><i>${picIcon(ic)}</i><div><b>${n}</b><p>${t}</p></div><button class="btn s w" data-a="${a}">${bt}</button></div>`;
  sheet(`<div class="alone"><h2>Play alone</h2><div class="modes">
  ${mode('go','mode_duel','Duels',`Win ${L0.w} fights before your ${L0.h} hearts are gone. Each round: shop, then fight one rival.`,M.cups?`${M.cups} trophies so far`:'')}
+ ${mode('cup','mode_tourney','The tournament of eight','Quarter-final, semi-final, final. Best of three fights against each rival, the market between fights. Win the cup.')}
+ ${mode('raid',PICS.has('mode_raid')?'mode_raid':'mode_daily','The raid','One giant boss, the Debt Golem. Its health carries over from fight to fight, and it changes at two thirds and one third.')}
  ${mode('road','mode_road','Endless road','Wave after wave of monsters. Hire up to four from the inn.',M.wave?`your furthest: wave ${M.wave}`:'')}
  ${mode('rats','mode_rats','Rats in the cellar','Fill a bag with rats and let them out.',rs?'go on where you stopped':M.rats.best?`your best: night ${M.rats.best}, a prize at night ${ratNext()}`:'a prize every 5th night')}
  ${mode('week','mode_week','The road of this week','One road, the same for everybody this week. Who gets furthest?',wk?`your best: wave ${M.week.w}`:'')}
@@ -4282,7 +4292,7 @@ Object.assign(ACT,{
 });
 
 // ===== THE SAME GAME FOR EVERYBODY: the page looks whether there is a newer version, and two versions do not sit at one table =====
-const BUILD='0.34-55a295';let newest='';
+const BUILD='0.35-29009d';let newest='';
 async function askNewest(){if(!web||location.protocol==='file:')return;try{const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^[\d.]+-[0-9a-f]{6}$/.test(t)&&t!==BUILD){newest=t;freshBar()}}catch(_){}}
 // on the first screen it simply loads, in a game it asks
 function freshBar(){if(!newest)return;const s=document.body.dataset.s;if((s==='start'||!s)&&!dlg.open&&!invite){let was='';try{was=sessionStorage.getItem('kd-fresh');sessionStorage.setItem('kd-fresh',newest)}catch(_){}if(was!==newest)return loadNewest()}
@@ -4290,7 +4300,7 @@ function freshBar(){if(!newest)return;const s=document.body.dataset.s;if((s==='s
 const loadNewest=()=>{const u=new URL(location.href);u.searchParams.set('v',newest.split('-')[1]||'1');location.replace(u.href)};
 ACT.newver=()=>{if(S)try{S.live?liveSave():save()}catch(_){}loadNewest()};
 // the number of the version, in the corner of every screen
-const VERSION='0.34';{const e=document.createElement('div');e.id='ver';e.textContent=VERSION;document.body.append(e)}
+const VERSION='0.35';{const e=document.createElement('div');e.id='ver';e.textContent=VERSION;document.body.append(e)}
 setTimeout(askNewest,1500);setInterval(()=>document.hidden||askNewest(),120000);document.addEventListener('visibilitychange',()=>document.hidden||askNewest());
 
 // the installable app (#78): on the web page only, a little worker keeps pictures and sounds, so the game opens fast and without the net
@@ -4356,10 +4366,36 @@ function trailMap(land){const top=tTop(),L=land==null?tLand(M.trail):Math.max(0,
  <div class="tmap" style="height:${H}px">${place(TSCENE[L],'xMidYMid')}<svg class="trl" viewBox="0 0 500 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${road}"/></svg>${n}</div>
  <div class="tcard">${tStageSay(M.trail)}${storyAt(M.trail)?`<p class="tsay">${picIcon('ic_book')} <b>${esc(storyAt(M.trail).t)}</b>: a scene of the story waits here.</p>`:''}<div class="two"><button class="btn r" data-a="twalk">Walk stage ${M.trail}</button>${storyAt(M.trail)&&storySeen(M.trail)?`<button class="btn w" data-a="story" data-k="${M.trail}">Watch the scene again</button>`:''}</div><p class="note">You have won up to stage ${M.best||0}. Win a run on stage ${top} to open the next one.</p></div>`}
 function trailSheet(land){sheet(trailMap(land),'trmap');dlg.classList.add('tall');const c=$('.tmap .tn.cur')||$('.tmap .tn.next');if(c&&land==null)requestAnimationFrame(()=>c.scrollIntoView({block:'center'}))}
-Object.assign(ACT,{twalk(){const t=M.trail;if(storyAt(t)&&!storySeen(t))return storyPlay(t,()=>{if(document.body.dataset.s==='start')startScreen()});dlg.close()}, /* #271 the scene plays before the stage, once */
+Object.assign(ACT,{twalk(){const t=M.trail;if(storyAt(t)&&!storySeen(t))return storyPlay(t,()=>ACT.go());ACT.go()}, /* his report 12 Dec: Walk now really starts the run on that stage (after its scene, once) */ /* #271 the scene plays before the stage, once */
  tmap(){trailSheet()},tland(b){trailSheet(+b.dataset.k)},
  tpick(b){const t=+b.dataset.k;if(!(t>=1&&t<=tTop()))return note(`Win a run on stage ${tTop()} first.`);M.trail=t;saveMeta();SFX.turn();const y=dlg.scrollTop;trailSheet(tLand(t));dlg.scrollTop=y;trailSheet.dirty=1}});
 dlg.addEventListener('close',()=>{if(trailSheet.dirty){trailSheet.dirty=0;if(document.body.dataset.s==='start')startScreen()}});
+
+// ===== #73 and #74 (12 Dec, his: "275: 1 yes, 2 yes, do both"). Two new ways to play alone, built on the duel run:
+// THE TOURNAMENT OF EIGHT: you and seven rivals, knockout. Quarter-final, semi-final, final; each match is best of three fights against the
+// same rival, with the market between fights. Two lost fights in a match and you are out; win the final and you take the cup.
+// THE RAID (two and a half times a rival's health, its health carried over): one giant boss, the Debt Golem. Its health carries over from fight to fight: every fight takes off what you hurt it, you pack
+// between fights, and it changes at two thirds and one third of its health. Your hearts are the limit. =====
+const CUPN=['quarter-final','semi-final','final'],RAIDN='The Debt Golem',
+ RAIDPH=[{n:'Stone and paper',t:'It starts with 4 Thorns.',m:{thorns:4}},{n:'Angry',t:'It starts with 3 Haste and 3 Might.',m:{haste:3,might:3}},{n:'Desperate',t:'It hits crits more often and starts with 6 Regrowth.',m:{crit:.15,regen:6}}];
+function raidPh(){return S.raid.hp>.66?0:S.raid.hp>.33?1:2}
+// the rivals of the tournament: three, fixed when the run starts, stronger each match; the rival of the raid: the golem, its health what is left
+function cupRival(){const c=S.cup,r=makeRival(S.round+c.m*2+1,c.seed+c.m*101,S.trail);r.name=c.names[c.m];r.cup=1;if(c.m===2){r.champ=1;r.mods={...r.mods,hp:(r.mods.hp||0)+.15}}return r}
+function raidRival(){const p=raidPh(),r=makeRival(S.round+1,S.raid.seed+S.round,S.trail),base=r.mods||{};
+ r.mods={...base,hp:(1+(base.hp||0))*2.5*S.raid.hp-1,dp:(base.dp||0)+.1*p,...Object.fromEntries(Object.entries(RAIDPH[p].m).map(([k,v])=>[k,(base[k]||0)+v]))};r.name=RAIDN;r.boss=1;r.raid=1;return r}
+// after a fight: count the match, or take the golem's lost health off
+function cupAfter(won){const c=S.cup;won?c.w++:c.l++;let line;if(c.w>=2){line=c.m===2?'You win the final and the cup.':`You win the ${CUPN[c.m]}, 2 to ${c.l}. Next: the ${CUPN[c.m+1]} against ${c.names[c.m+1]}.`;c.m++;c.w=0;c.l=0}
+ else if(c.l>=2)line=`${c.names[c.m]} wins the ${CUPN[c.m]}, 2 to ${c.w}. You are out of the tournament.`;else line=`The ${CUPN[c.m]}: ${c.w} to ${c.l}. First to two wins.`;c.say=line;return line}
+function raidAfter(won,f){const foe=f.U.filter(u=>u.side),left=won?0:foe.reduce((a,u)=>a+Math.max(0,u.hp),0)/Math.max(1,foe.reduce((a,u)=>a+u.max,0)),was=S.raid.hp,p0=raidPh();
+ S.raid.hp=Math.max(0,Math.min(was,was*left));const hurt=Math.round((was-S.raid.hp)*100),p1=S.raid.hp>0?raidPh():p0;
+ S.raid.say=S.raid.hp<=0?`${RAIDN} falls apart into a heap of paper.`:`You took ${hurt?hurt+'%':'a scratch, less than 1%,'} of its health. ${Math.round(S.raid.hp*100)}% is left.${p1!==p0?` It changes: <b>${RAIDPH[p1].n}</b>. ${RAIDPH[p1].t}`:''}`;return S.raid.say}
+function cupEnd(){return S.cup.m>=3||S.cup.l>=2}function cupWon(){return S.cup.m>=3}function raidEnd(){return S.raid.hp<=0||S.hearts<=0}
+// the bar at the top of the market: where you are in the tournament, or how much golem is left
+function modeBar(){if(S.cup){const c=S.cup;return`<div class="mbar cupb"><b>${c.m<3?`The ${CUPN[c.m]}`:'The cup is yours'}</b>${c.m<3?` against ${esc(c.names[c.m])}: ${c.w} to ${c.l}`:''}<span>${CUPN.map((n,i)=>`<i class="${i<c.m?'won':i===c.m?'now':''}">${n}</i>`).join('')}</span></div>`}
+ if(S.raid){const p=raidPh();return`<div class="mbar raidb"><b>${RAIDN}</b> <span class="rph">${RAIDPH[p].n}</span><i class="rhp"><u style="width:${Math.round(S.raid.hp*100)}%"></u></i><small>${Math.round(S.raid.hp*100)}% left</small></div>`}return''}
+Object.assign(ACT,{
+ cup(){if(dlg.open)dlg.close();const r=Math.floor(Math.random()*1e9),names=[0,1,2].map(i=>pick(RIVALS[HL[(r+i*5)%HL.length]],rngFrom(r+i)));newRun(M.hero,{len:M.len||0,cup:{m:0,w:0,l:0,seed:r,names}})},
+ raid(){if(dlg.open)dlg.close();newRun(M.hero,{len:M.len||0,raid:{hp:1,seed:Math.floor(Math.random()*1e9)}})}});
 
 // ===== #271 (12 Dec, his: "make a story, animate it some what like fighting, heroes talk, some good some bad, plot twists, villains,
 // dark dry sarcastic humour; voices later from ElevenLabs"). THE STORY OF THE TRAIL. A scene waits on some stages of the trail map:
@@ -4426,8 +4462,12 @@ function storyPlay(t,then){const s=storyAt(t);if(!s){then&&then();return}SP={s,t
  sheet(`<div class="story"><div class="sbg">${place(TSCENE[L],'xMidYMid')}<h2 class="f">${esc(s.t)}</h2><div class="sst" id="sst"></div></div><div class="sline" id="sline" aria-live="polite"></div><div class="two"><button class="btn w" data-a="sskip">Skip</button><button class="btn r" data-a="snext">Go on</button></div></div>`,'stsh');storyStep()}
 function storyFace(k,pose){if(HEROES[k]){const p=pose&&pose!=='idle'&&PICS.has(k+'0_'+pose)?k+'0_'+pose:k+'0';return PICS.has(p)?picIcon(p):''}if(/^lord_/.test(k))return PICS.has(k)?picIcon(k):'';if(k==='collector')return PICS.has('st_fields_7')?picIcon('st_fields_7'):'';return''}
 function storyStep(){if(!SP)return;const{s,i}=SP,ln=s.l[i];if(!ln)return storyEnd();const[k,pose,text]=ln,st=$('#sst'),li=$('#sline');if(!st||!li)return;
- const pair=s.f||[k],who=[...new Set([...pair,k])].slice(0,2);
- st.innerHTML=who.map((w,n)=>`<div class="sfig${w===k?' talk':''}${n?' right':''}${w===k&&pose==='attack'?' lunge':''}${w!==k&&pose==='attack'?' shake':''}">${storyFace(w,w===k?pose:'idle')}${w==='narrator'?'':`<b>${esc(SN(w))}</b>`}</div>`).join('');
+ // his report 12 Dec: everybody stood on one side. Now each speaker keeps a side for the whole scene (the first on the left, the next on the right,
+ // and so on in turn), the one who speaks steps forward on his side, and the last one of the other side stays across from him.
+ if(!SP.side){SP.side={};SP.last=[null,null];let n=0;for(const w of[...(s.f||[]),...s.l.map(l=>l[0])])if(w!=='narrator'&&SP.side[w]==null)SP.side[w]=n++%2}
+ if(k!=='narrator')SP.last[SP.side[k]]=k;
+ const who=[SP.last[0],SP.last[1]].map((w,n)=>w||(s.f&&s.f[n])||null);
+ st.innerHTML=who.map((w,n)=>w?`<div class="sfig${w===k?' talk':''}${n?' right':' left'}${w===k&&pose==='attack'?' lunge':''}${w!==k&&pose==='attack'?' shake':''}">${storyFace(w,w===k?pose:'idle')}<b>${esc(SN(w))}</b></div>`:`<div class="sfig${n?' right':' left'} empty"></div>`).join('');
  li.innerHTML=k==='narrator'?`<p class="nar">${esc(text)}</p>`:`<p><b>${esc(SN(k))}:</b> ${esc(text)}</p>`;
  if(pose==='attack')SFX.hit&&SFX.hit();voicePlay(`s${s.at}_${i}`)}
 function storyEnd(){const sp=SP;SP=null;voicePlay(null);storyMark(sp.t);if(dlg.open)dlg.close();sp.then&&sp.then()}
