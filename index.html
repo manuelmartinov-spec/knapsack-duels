@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gBqQVLyhNGP9JnIQxNnzxF/ckQbjMf5JeGm5+/e5Ws0=' 'sha256-1sxVbNlMXzfRht3v4TBv+XgcePQ+e29Ucj/o0m06c7E='; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gBqQVLyhNGP9JnIQxNnzxF/ckQbjMf5JeGm5+/e5Ws0=' 'sha256-U85UOd32pk8gO1mOtlwoAe3EjD8dOCwAFFMUlOyHJH4='; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon180.png"><meta name="theme-color" content="#1d2529"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Knapsack duels</title>
 <meta property="og:title" content="Knapsack Duels"><meta property="og:description" content="Pack a bag, fight a friend. Open the link and sit down at the table."><meta property="og:type" content="website"><meta property="og:url" content="https://manuelmartinov-spec.github.io/knapsack-duels/"><meta property="og:image" content="https://manuelmartinov-spec.github.io/knapsack-duels/card.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -4459,7 +4459,7 @@ Object.assign(ACT,{
 });
 
 // ===== THE SAME GAME FOR EVERYBODY: the page looks whether there is a newer version, and two versions do not sit at one table =====
-const BUILD='0.41-624ddf';let newest='';
+const BUILD='0.41-4fda41';let newest='';
 async function askNewest(){if(!web||location.protocol==='file:')return;try{const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^[\d.]+-[0-9a-f]{6}$/.test(t)&&t!==BUILD){newest=t;freshBar()}}catch(_){}}
 // on the first screen it simply loads, in a game it asks
 function freshBar(){if(!newest)return;const s=document.body.dataset.s;if((s==='start'||!s)&&!dlg.open&&!invite){let was='';try{was=sessionStorage.getItem('kd-fresh');sessionStorage.setItem('kd-fresh',newest)}catch(_){}if(was!==newest)return loadNewest()}
@@ -4480,6 +4480,7 @@ const DATAURL='';
 const FLOG='knapsack-duels-v1-fights';function keepFight(o){try{const l=JSON.parse(localStorage.getItem(FLOG)||'[]');l.push({...o,v:VERSION,at:new Date().toISOString().slice(0,16)});localStorage.setItem(FLOG,JSON.stringify(l.slice(-2000)))}catch(_){}}
 function fightLog(){try{return JSON.parse(localStorage.getItem(FLOG)||'[]')}catch(_){return[]}}
 async function saveFightLog(){const l=fightLog(),txt=JSON.stringify({game:'Knapsack Duels',version:VERSION,nick:(typeof M!=='undefined'&&M&&M.nick)||'',fights:l}),name=`knapsack-duels-fights-${new Date().toISOString().slice(0,10)}.json`;
+ try{if(window.claude&&claude.use){const dl=await claude.use('downloads');if(dl){await dl.save({filename:name,data:txt});return}}}catch(_){} /* in the claude.ai page: the viewer's own save */
  try{const f=new File([txt],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Knapsack Duels fight log'});return}}catch(_){}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 ACT.flsave=()=>{saveFightLog();note('Your fight log is saved as a file. Send it in the chat and Claude reads it.')};
